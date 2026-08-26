@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "bulk-operations-tab",
+    "name": "Bulk Operations",
+    "route": "/content-schema/productFAQ",
+    "parent_screen_id": "content-schema-faq",
+    "screen_type": "tab",
+    "code_files": ["client/Pages/Schema/Snippet/FAQBulkOperationTable.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "History and status tracker for CSV bulk imports with row-by-row detail drilldown.",
+    "jtbd": "Monitor bulk import progress and troubleshoot failed rows.",
+    "business_value": "Visibility into bulk operations. Enables confident large-scale FAQ management."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

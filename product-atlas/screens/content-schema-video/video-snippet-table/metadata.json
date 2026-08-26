@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "video-snippet-table",
+    "name": "Video Snippet Table",
+    "route": "/content-schema/video",
+    "parent_screen_id": "content-schema-video",
+    "screen_type": "section",
+    "code_files": ["client/Pages/Schema/Snippet/CommonSnippet.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Paginated, searchable IndexTable listing video snippets per resource tab (Products, Collections, Articles, Pages). Each row shows resource name, video title, content URL, and Edit/Delete actions.",
+    "jtbd": "See all video snippets for a resource type and quickly find, edit, or delete specific entries.",
+    "business_value": "Central overview of video structured data. Search and per-resource filtering help merchants manage video snippets at scale."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

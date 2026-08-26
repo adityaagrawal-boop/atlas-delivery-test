@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "schema-config-modal",
+    "name": "Schema Config Popup",
+    "route": "/schema-markup",
+    "parent_screen_id": "schema-markup",
+    "screen_type": "modal",
+    "code_files": [
+      "client/Pages/Schema/SchemaBase.jsx",
+      "client/Pages/Schema/SetUp.jsx",
+      "client/Pages/Schema/SchemaCriticalInfo.jsx"
+    ]
+  },
+  "access": {
+    "roles": [
+      "merchant"
+    ],
+    "plans": [
+      "Free",
+      "Growth",
+      "Pro",
+      "Plus",
+      "Ultimate"
+    ],
+    "conditions": [
+      "Opened via Set up / Config button on a non-snippet schema card"
+    ]
+  },
+  "purpose": {
+    "what": "Configuration popup for non-snippet schema types. Toggle on/off, fill in form fields, see live preview.",
+    "jtbd": "Enable a schema type and configure its settings in a one-time setup.",
+    "business_value": "Where the one-time setup happens. Free schemas get immediate value. Paid schema gating drives plan upgrades."
+  },
+  "controls": [
+    {
+      "id": "schema-toggle",
+      "label": "Turn on / Turn off",
+      "type": "toggle",
+      "default": false,
+      "gating": {
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "on_effect": "Schema type is active. Structured data injected into store pages via theme app block.",
+      "off_effect": "Schema type is inactive. No structured data for this type on the store.",
+      "backend_behavior": "Saves on/off state to Shopify private metafield",
+      "business_recommendation": "Turn on Product and Breadcrumb at minimum. Organization and LocalBusiness if you have a brand or physical location.",
+      "code_ref": "client/Pages/Schema/SchemaBase.jsx:toggleSchemaValue"
+    },
+    {
+      "id": "organization-form",
+      "label": "Organization schema configuration form",
+      "type": "form",
+      "default": "empty",
+      "gating": null,
+      "on_effect": "Organization structured data includes configured business name, logo, social profiles, description",
+      "off_effect": "Organization structured data uses defaults or is incomplete",
+      "backend_behavior": "Saves form values to Shopify private metafield under organizationSchemaSetting",
+      "code_ref": "client/Pages/Schema/SetUp.jsx"
+    },
+    {
+      "id": "local-business-form",
+      "label": "LocalBusiness schema configuration form",
+      "type": "form",
+      "default": "empty",
+      "gating": null,
+      "on_effect": "LocalBusiness structured data includes configured address, hours, phone, business type",
+      "off_effect": "LocalBusiness structured data uses defaults or is incomplete",
+      "backend_behavior": "Saves form values to Shopify private metafield under localBusinessSchemaSetting",
+      "code_ref": "client/Pages/Schema/SetUp.jsx"
+    },
+    {
+      "id": "product-merchant-form",
+      "label": "ProductMerchant schema configuration form",
+      "type": "form",
+      "default": "market default settings",
+      "gating": {
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "on_effect": "Product structured data includes shipping and return policy details",
+      "off_effect": "Product structured data does not include merchant trust signals",
+      "backend_behavior": "Saves form values to Shopify private metafield, uses marketSetting.default",
+      "code_ref": "client/Pages/Schema/SetUp.jsx"
+    }
+  ],
+  "actions": [
+    {
+      "id": "turn-on",
+      "label": "Turn on",
+      "type": "button",
+      "opens": null,
+      "business_value": "Enable structured data for this schema type on the store",
+      "code_ref": "client/Pages/Schema/SchemaBase.jsx:submitForm",
+      "outcome": [
+        {
+          "on": "success",
+          "result": "toast",
+          "target_screen_id": "schema-markup",
+          "note": "Form values save first if the schema has a form, then it is enabled. Success toast, the popup closes, and the card in the list flips to 'Live'."
+        }
+      ]
+    },
+    {
+      "id": "turn-off",
+      "label": "Turn off",
+      "type": "button",
+      "opens": null,
+      "business_value": "Disable structured data without losing configuration",
+      "code_ref": "client/Pages/Schema/SchemaBase.jsx:toggleSchemaValue",
+      "outcome": [
+        {
+          "on": "success",
+          "result": "toast",
+          "target_screen_id": "schema-markup",
+          "note": "Schema disabled. Success toast, the popup closes, and the card flips to 'Off'. Theme app block stops injecting this type."
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "label": "Save",
+      "type": "button",
+      "opens": null,
+      "business_value": "Persist configuration changes without toggling on/off state",
+      "code_ref": "client/Pages/Schema/SchemaBase.jsx:submitForm",
+      "outcome": [
+        {
+          "on": "success",
+          "result": "toast",
+          "target_screen_id": null,
+          "note": "Form values validated and written to the Shopify private metafield. Success toast and the save bar disappears - the popup stays open."
+        }
+      ]
+    },
+    {
+      "id": "discard",
+      "label": "Discard",
+      "type": "button",
+      "opens": null,
+      "business_value": "Revert unsaved changes",
+      "code_ref": "client/Pages/Schema/SchemaBase.jsx:handleSchemaDiscard",
+      "outcome": [
+        {
+          "on": "success",
+          "result": "in-page-update",
+          "target_screen_id": null,
+          "note": "All form fields reset to their last saved values and the save bar disappears. Popup stays open."
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel",
+      "type": "button",
+      "opens": null,
+      "business_value": "Close popup without changes",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleCloseModal",
+      "outcome": [
+        {
+          "on": "cancel",
+          "result": "modal-close",
+          "target_screen_id": "schema-markup",
+          "note": "Popup closes without saving; any unsaved form changes are discarded."
+        }
+      ]
+    },
+    {
+      "id": "unlock-paid-feature",
+      "label": "Unlock Paid Feature",
+      "type": "button",
+      "opens": {
+        "type": "route",
+        "target_screen_id": "pricing"
+      },
+      "business_value": "Upgrade plan to access paid schema types",
+      "code_ref": "client/Pages/Schema/SchemaBase.jsx"
+    },
+    {
+      "id": "run-rich-results-test",
+      "label": "Run Test / Validate with Google",
+      "type": "link",
+      "opens": {
+        "type": "external",
+        "target_screen_id": null
+      },
+      "business_value": "Third-party validation of structured data",
+      "code_ref": "client/Pages/Schema/SetUp.jsx"
+    }
+  ],
+  "states": {
+    "empty": {
+      "ui": "Form fields empty on first setup. Info cards and preview still visible."
+    },
+    "loading": {
+      "ui": "Form fields show loading placeholders while existing config loads"
+    },
+    "errors": [
+      {
+        "scenario": "Form validation failure",
+        "ui_shown": "Per-field error messages below invalid fields"
+      },
+      {
+        "scenario": "Save failure",
+        "ui_shown": "Toast error message. Form retains values for retry."
+      },
+      {
+        "scenario": "Dependency lock (Product schema not enabled)",
+        "ui_shown": "Tooltip: Enable product Schema first. Action button disabled."
+      },
+      {
+        "scenario": "Plan lock (Free plan on paid schema)",
+        "ui_shown": "PremiumButton: Unlock Paid Feature instead of Turn on"
+      }
+    ]
+  },
+  "integrations": [
+    {
+      "service": "Shopify Private Metafield",
+      "endpoint": "POST /private-metafield/post",
+      "purpose": "Save schema on/off state and configuration values",
+      "auth": "session_token"
+    },
+    {
+      "service": "Google Rich Results Test",
+      "endpoint": "https://search.google.com/test/rich-results",
+      "purpose": "External validation of structured data",
+      "auth": "none"
+    }
+  ],
+  "data": {
+    "reads": [
+      {
+        "source": "profileData.privateMetafield",
+        "fields": [
+          "schema on/off states",
+          "schema configuration values"
+        ]
+      },
+      {
+        "source": "profileData.featureData",
+        "fields": [
+          "plan-based feature flags"
+        ]
+      },
+      {
+        "source": "marketSetting.default",
+        "fields": [
+          "default shipping/return settings for ProductMerchant"
+        ]
+      }
+    ],
+    "writes": [
+      {
+        "target": "Shopify private metafield",
+        "fields": [
+          "schema on/off state",
+          "schema-specific configuration object"
+        ]
+      }
+    ]
+  },
+  "navigation": {
+    "linked_screens": [
+      {
+        "screen_id": "pricing",
+        "label": "Pricing",
+        "via": "Unlock Paid Feature button"
+      }
+    ],
+    "linked_from": [
+      "schema-card-list"
+    ]
+  },
+  "related_screens": [
+    {
+      "screen_id": "schema-card-list",
+      "relationship": "Card action button opens this popup"
+    },
+    {
+      "screen_id": "schema-preview-panel",
+      "relationship": "Saved config updates the preview panel"
+    },
+    {
+      "screen_id": "market-schema",
+      "relationship": "ProductMerchant form uses market default settings"
+    },
+    {
+      "screen_id": "pricing",
+      "relationship": "Plan upgrade unlocks paid schema types"
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": [
+      "Exact form fields for Article schema type",
+      "Does the review modal trigger appear after saving Product schema (60-day timer)?",
+      "`unlock-paid-feature` and `run-rich-results-test` have no documented result. The first is an upgrade CTA (destination unconfirmed), the second opens Google's Rich Results Test - a third-party page, so it needs external_target once confirmed."
+    ]
+  }
+}

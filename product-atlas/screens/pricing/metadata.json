@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "pricing",
+    "name": "Pricing",
+    "route": "/pricing",
+    "parent_screen_id": null,
+    "screen_type": "route-hub",
+    "code_files": ["client/Pages/Pricing/TabularPricing.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Free", "Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Plan management page with card grid view, feature comparison table, billing interval toggle, and subscription actions (upgrade, downgrade, cancel, buy credits).",
+    "jtbd": "Choose, change, or cancel my subscription plan.",
+    "business_value": "Primary revenue conversion surface. Multi-step retention flows minimize churn from the #1 uninstall reason (pricing)."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

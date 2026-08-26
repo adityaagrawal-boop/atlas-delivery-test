@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "add-market-modal",
+    "name": "Add Market Popup",
+    "route": "/market-schema",
+    "parent_screen_id": "market-schema",
+    "screen_type": "modal",
+    "code_files": ["client/Pages/Schema/MarketSchema/AddMarketModal.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Multi-select modal for adding Shopify Markets to the market schema configuration. Plan-aware limit enforcement with tier-specific upsell. Stages changes via SaveBar.",
+    "jtbd": "Choose which Shopify Markets to configure country-specific shipping and return schema for.",
+    "business_value": "Entry point for market schema activation. Plan-aware limits drive upgrades while the staging pattern prevents accidental changes."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "schema-preview-panel",
+    "name": "Schema Preview Panel",
+    "route": "/schema-markup",
+    "parent_screen_id": "schema-markup",
+    "screen_type": "right-panel",
+    "code_files": [
+      "client/Pages/Schema/SchemaSetUp.jsx",
+      "client/Pages/Schema/PreviewModal/BreadcrumbListPreview.jsx",
+      "client/Pages/Schema/PreviewModal/OrganizationPreview.jsx",
+      "client/Pages/Schema/PreviewModal/LocalBusinessPreview.jsx",
+      "client/Pages/Schema/PreviewModal/ProductMerchantPreview.jsx"
+    ]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Free", "Growth", "Pro", "Plus", "Ultimate"],
+    "conditions": []
+  },
+  "purpose": {
+    "what": "Sticky preview panel showing simulated Google Search result for the selected schema type.",
+    "jtbd": "See what structured data will look like in Google before enabling it.",
+    "business_value": "Visual confidence builder. Reduces support questions about whether setup is working."
+  },
+  "controls": [],
+  "actions": [
+    {
+      "id": "run-rich-results-test",
+      "label": "Run Test",
+      "type": "link",
+      "opens": { "type": "external", "target_screen_id": null },
+      "business_value": "Validate structured data directly with Google's tool",
+      "code_ref": "client/Pages/Schema/PreviewModal/BreadcrumbListPreview.jsx"
+    }
+  ],
+  "states": {
+    "empty": { "ui": "First schema in list auto-selected, its preview shown" },
+    "loading": { "ui": "SkeletonBodyText with 15 lines while fetching product data" },
+    "errors": [
+      {
+        "scenario": "Preview data fetch fails",
+        "ui_shown": "Skeleton loading may persist or panel shows without product data"
+      }
+    ]
+  },
+  "integrations": [
+    {
+      "service": "Internal API",
+      "endpoint": "POST /get/schema/meta/product",
+      "purpose": "Fetch product data for live preview",
+      "auth": "session_token"
+    },
+    {
+      "service": "Google Rich Results Test",
+      "endpoint": "https://search.google.com/test/rich-results",
+      "purpose": "External validation of structured data",
+      "auth": "none"
+    }
+  ],
+  "data": {
+    "reads": [
+      {
+        "source": "profileData.privateMetafield",
+        "fields": ["organizationSchemaSetting", "localBusinessSchemaSetting"]
+      },
+      { "source": "Internal API", "fields": ["product title", "price", "image", "variants", "preview URL"] }
+    ],
+    "writes": []
+  },
+  "navigation": {
+    "linked_screens": [],
+    "linked_from": ["schema-markup", "schema-card-list"]
+  },
+  "related_screens": [
+    { "screen_id": "schema-card-list", "relationship": "Card selection drives preview content" },
+    { "screen_id": "schema-config-modal", "relationship": "Config changes update preview values" }
+  ],
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "video-form-modal",
+    "name": "Video Form Popup",
+    "route": "/content-schema/video",
+    "parent_screen_id": "content-schema-video",
+    "screen_type": "modal",
+    "code_files": [
+      "client/Pages/Schema/Snippet/CommonSnippet.jsx",
+      "client/Assets/Mocks/Schema/AdvancedSchema/VideoRichSchema.mock.jsx"
+    ]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Create/edit modal with resource search and 8 video fields (title, alternate title, description, specific description, video URL, thumbnail URL, embed URL, duration, upload date). Plan-gated save with Shopify save-bar integration.",
+    "jtbd": "Fill in video metadata once so the app injects VideoObject JSON-LD into the resource's page for Google rich results.",
+    "business_value": "Primary data-entry surface for Video structured data. Captures all Google-required VideoObject fields in a single form."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

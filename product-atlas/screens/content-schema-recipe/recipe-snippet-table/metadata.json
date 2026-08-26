@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "recipe-snippet-table",
+    "name": "Recipe Snippet Table",
+    "route": "/content-schema/recipe",
+    "parent_screen_id": "content-schema-recipe",
+    "screen_type": "section",
+    "code_files": ["client/Pages/Schema/Snippet/CommonSnippet.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Paginated, searchable IndexTable listing recipe snippets per resource tab (Products, Collections, Articles). Each row shows resource name, recipe name, ingredient count, instruction count, and Edit/Delete actions.",
+    "jtbd": "See all recipe snippets for a resource type and quickly find, edit, or delete specific entries.",
+    "business_value": "Central overview of recipe structured data. Ingredient and instruction counts provide quick quality signals."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

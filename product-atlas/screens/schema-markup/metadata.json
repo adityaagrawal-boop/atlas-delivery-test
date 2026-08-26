@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "schema-markup",
+    "name": "Schema Markup",
+    "route": "/schema-markup",
+    "parent_screen_id": null,
+    "screen_type": "route-hub",
+    "code_files": [
+      "client/Pages/Schema/SchemaSetUp.jsx"
+    ]
+  },
+  "access": {
+    "roles": [
+      "merchant"
+    ],
+    "plans": [
+      "Free",
+      "Growth",
+      "Pro",
+      "Plus",
+      "Ultimate"
+    ],
+    "conditions": []
+  },
+  "purpose": {
+    "what": "Main control center for all structured data types. Shows schema list with status, preview panel, and configuration popups.",
+    "jtbd": "Enable, configure, and monitor all structured data types for the store to get Google rich results.",
+    "business_value": "One-time setup screen that drives rich result eligibility. Preview builds merchant confidence. Plan gating here is the primary Free-to-Growth conversion driver."
+  },
+  "controls": [],
+  "actions": [
+    {
+      "id": "select-schema-card",
+      "label": "Click schema card",
+      "type": "click",
+      "opens": {
+        "type": "panel",
+        "target_screen_id": "schema-preview-panel"
+      },
+      "business_value": "Preview schema output before enabling",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleRowClick"
+    },
+    {
+      "id": "setup-schema",
+      "label": "Set up / Config",
+      "type": "button",
+      "opens": {
+        "type": "modal",
+        "target_screen_id": "schema-config-modal"
+      },
+      "business_value": "Configure and enable a schema type",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleSchemaAction"
+    },
+    {
+      "id": "create-snippet",
+      "label": "Create",
+      "type": "button",
+      "opens": {
+        "type": "route",
+        "target_screen_id": "content-schema"
+      },
+      "business_value": "Start creating FAQ/Video/Recipe snippets",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleSchemaAction"
+    }
+  ],
+  "states": {
+    "empty": null,
+    "loading": {
+      "ui": "SkeletonBodyText placeholders while profile data loads"
+    },
+    "errors": []
+  },
+  "events_fired": [],
+  "integrations": [
+    {
+      "service": "Shopify Private Metafield",
+      "endpoint": "POST /private-metafield/post",
+      "purpose": "Store schema on/off states and configuration values",
+      "auth": "session_token"
+    },
+    {
+      "service": "Internal API",
+      "endpoint": "POST /get/schema/meta/product",
+      "purpose": "Fetch product preview data for the preview panel",
+      "auth": "session_token"
+    }
+  ],
+  "data": {
+    "reads": [
+      {
+        "source": "profileData.privateMetafield",
+        "fields": [
+          "schema toggle states",
+          "schema settings"
+        ]
+      },
+      {
+        "source": "profileData.featureData",
+        "fields": [
+          "plan-based feature flags"
+        ]
+      }
+    ],
+    "writes": [
+      {
+        "target": "Shopify private metafield",
+        "fields": [
+          "schema on/off state",
+          "schema configuration values"
+        ]
+      }
+    ]
+  },
+  "navigation": {
+    "linked_screens": [
+      {
+        "screen_id": "schema-card-list",
+        "label": "Schema Card List",
+        "via": "left column"
+      },
+      {
+        "screen_id": "schema-preview-panel",
+        "label": "Schema Preview Panel",
+        "via": "right column"
+      },
+      {
+        "screen_id": "schema-config-modal",
+        "label": "Schema Config Popup",
+        "via": "Set up / Config button"
+      },
+      {
+        "screen_id": "content-schema",
+        "label": "Content Schema",
+        "via": "Create button on snippet schemas"
+      },
+      {
+        "screen_id": "pricing",
+        "label": "Pricing",
+        "via": "PremiumButton on locked schemas"
+      }
+    ],
+    "linked_from": [
+      "home",
+      "navigation-menu"
+    ]
+  },
+  "related_screens": [
+    {
+      "screen_id": "content-schema",
+      "relationship": "Snippet schemas navigate here for per-resource management"
+    },
+    {
+      "screen_id": "pricing",
+      "relationship": "Plan upgrades unlock paid schema types shown on this screen"
+    },
+    {
+      "screen_id": "market-schema",
+      "relationship": "Market schema configuration for multi-market stores"
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": [
+      "Does the readiness score display on the screen or only in state?",
+      "Is the review modal trigger (after 60 days of Product schema) visible here?"
+    ]
+  }
+}

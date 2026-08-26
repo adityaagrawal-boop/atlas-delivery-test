@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "recipe-form-modal",
+    "name": "Recipe Form Popup",
+    "route": "/content-schema/recipe",
+    "parent_screen_id": "content-schema-recipe",
+    "screen_type": "modal",
+    "code_files": [
+      "client/Pages/Schema/Snippet/CommonSnippet.jsx",
+      "client/Assets/Mocks/Schema/AdvancedSchema/RecipeRichSchema.mock.jsx"
+    ]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Create/edit modal with image picker, resource search, recipe details (name, author, description), three nested time objects (prep/cook/total with day/hours/minutes), categorization fields (keywords, yield, category, cuisine, nutrition), dynamic ingredient array, dynamic instruction array (name, text, URL, image per step), rating fields, and nested video object. Plan-gated save with Shopify save-bar.",
+    "jtbd": "Fill in recipe metadata once so the app injects Recipe JSON-LD into the resource's page for Google rich results.",
+    "business_value": "Most complex form in the content snippet editors. Captures all Google Recipe schema fields including images, times, ingredients, instructions, and video."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

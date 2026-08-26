@@ -1,0 +1,2507 @@
+{
+  "meta": {
+    "generated_at": "2026-08-19",
+    "schema_version": "1.0",
+    "screen_count": 38,
+    "tiers": {
+      "Important": 6,
+      "Standard": 18,
+      "Critical": 14
+    },
+    "excluded_ids": [],
+    "note": "Compiled index of product-atlas. Derived - regenerate with `npm run atlas:compile`."
+  },
+  "routes": [
+    "content-schema",
+    "content-schema-faq",
+    "content-schema-recipe",
+    "content-schema-video",
+    "feedback-review",
+    "fix-errors-duplicates",
+    "home-dashboard",
+    "learn-guides",
+    "market-schema",
+    "onboarding",
+    "pricing",
+    "schema-markup",
+    "settings",
+    "support"
+  ],
+  "overview_md": "# Webrex: AI SEO Schema, JSON-LD - Product Overview\n\n## Identity\n\n- **Name**: Webrex: AI SEO Schema, JSON-LD\n- **URL**: https://apps.shopify.com/webrex-seo-schema\n- **Repo**: github.com/Webrex-Studio/seo-schema\n- **Category**: SEO / Structured Data\n- **One-liner**: JSON-LD for SEO, Schema Markup, FAQ, Breadcrumbs, ChatGPT\n\n## What it does\n\nA Shopify app that automatically generates and injects JSON-LD structured data (schema markup) into store pages. The app requires only minimal input from merchants: most values are pulled directly from the Shopify storefront. Supports Product, Breadcrumb, Organization, LocalBusiness, Article, FAQ, Video, and Recipe schema types. Includes AI-powered FAQ generation, CSV bulk import/export, multi-market schema support (country-specific shipping and returns), and schema error/duplicate detection. All markup is delivered via Shopify theme app blocks: no code editing required.\n\n### Top features\n\n1. One-time schema setup: auto-generated Product and Breadcrumb schema that pulls data from the storefront\n2. FAQ schema with AI generation, CSV bulk import, reusable FAQ sets, and theme section display\n3. Video and Recipe rich snippet management\n4. Multi-market schema for country-specific shipping and return policies\n5. Schema error detection and duplicate removal\n\n### Core value prop\n\nGet rich results in Google Search by adding structured data to your Shopify store: one-time setup, no coding required.\n\n## ICP - Who uses this\n\n### Primary persona\n\nAny Shopify store owner wanting better Google Search visibility through structured data.\n\n### Pain points addressed\n\n1. Products do not show rich results (stars, price, availability) in Google\n2. Adding schema markup requires developer knowledge\n3. No way to manage FAQ, Video, or Recipe structured data at scale\n\n### Job-to-be-done\n\nMake my store's pages eligible for Google rich results without touching code.\n\n### Store profile\n\n- **Size**: All sizes, from new stores to high-volume enterprise\n- **Industries**: Horizontal (all store types)\n- **Geography**: Global (16 languages, multi-market support)\n\n## Pricing\n\n### Plan structure\n\nFreemium (free tier + 4 paid tiers)\n\n### Plans\n\n| Plan               | Monthly (Basic Shopify) | Advanced addon | Plus addon | Key schema features                                                                                                                    |\n| ------------------ | ----------------------- | -------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------- |\n| Free               | $0                      | n/a            | n/a        | Product, Organization, LocalBusiness, Breadcrumb, Article                                                                              |\n| Growth             | $9.99                   | +$5            | +$10       | All Free + FAQ, Video, Recipe, ProductMerchant, ProductReview, Market schema (1 market), 38+ review app integration                    |\n| Pro                | $29.99                  | +$15           | +$30       | All Growth + FAQ bulk import, FAQ/Video theme sections, static FAQ sets (3), error/duplicate fixing, rich result monitoring, 2 markets |\n| Plus               | $99.99                  | +$25           | +$50       | All Pro + multilingual product schema per locale, 5 markets, 10 FAQ sets                                                               |\n| Ultimate           | $199.99                 | +$50           | +$100      | All Plus + unlimited markets, unlimited FAQ sets                                                                                       |\n| Exclusive (legacy) | $19.99                  | n/a            | n/a        | Lifetime free for early users, hidden unless active                                                                                    |\n\n### Free trial\n\n14 days on all paid plans.\n\n### Custom/Enterprise\n\nNo contact-sales tier. Ultimate ($199.99) is the top self-serve plan.\n\n## Users & Roles\n\n| Role              | Sees                      | Can do                                                                  |\n| ----------------- | ------------------------- | ----------------------------------------------------------------------- |\n| Store owner/admin | All screens gated by plan | Configure schemas, manage FAQ/Video/Recipe, set up markets, view errors |\n\n- **Multi-user**: No (1 shop = 1 user, Shopify standard)\n- **Permission model**: Plan-based feature gating only (no in-app roles)\n\n## Positioning\n\n### Competitors\n\n| Competitor                     | How we differ                                                                        |\n| ------------------------------ | ------------------------------------------------------------------------------------ |\n| Schema Plus                    | One-time setup vs ongoing config; multi-market shipping/returns schema               |\n| GP JSON-LD Schema & AI SEO     | Reusable FAQ flow + FAQ theme sections (snippet + section both); market-based schema |\n| SearchPie: SEO, Speed & Schema | Dedicated schema tool vs bundled SEO suite; deeper schema feature set                |\n| Ilana's JSON-LD for SEO (TM)   | AI-powered FAQ generation; multi-market schema; reusable FAQ sets                    |\n\n### Why merchants pick this\n\n- One-time setup convenience: configure once, schema auto-updates from storefront data\n- Market-based return and shipping schema setup\n- Comprehensive FAQ features: theme section + snippet + reusable sets\n- AI-powered FAQ generation\n\n### Why they don't\n\n- Perceived as too costly: most common uninstall/rejection reason is pricing\n\n## Technical\n\n- **Stack**: React 18 (Vite) + Express.js + Shopify Polaris 13.9\n- **Database**: MongoDB via Mongoose\n- **Locales**: 16 (en, es, fr, de, it, pt, ja, ko, zh, hi, nl, pl, tr, da, sv, cs)\n- **Shopify APIs**: Admin API (REST + GraphQL), App Bridge, Theme App Extensions\n- **Third-party services**: AWS S3, Mailgun, OpenAI, Anthropic Claude, Sentry, GA4, Hotjar, Clarity, Crisp\n- **Webhook subscriptions**: GDPR compliance (customers/data_request, customers/redact, shop/redact)\n- **Background jobs**: node-cron (crawling, indexing credits, plan management, backups, email reports)\n\n## Setup & Onboarding\n\n- **Install flow**: One-click from Shopify App Store (OAuth)\n- **First-run UX**: Onboarding checklist with suggested features\n- **Time to value**: Minutes: core schemas (Product, Breadcrumb) activate automatically on install\n- **Required config**: Enable theme app block in Shopify theme editor\n- **Optional config**: LocalBusiness details, FAQ content, breadcrumb design, market schema setup\n\n## Meta\n\n- **Intake date**: 2026-06-24\n- **Filled by**: Dev (via Claude atlas)\n- **App version**: 0.0.6\n- **Notes**: This app codebase contains code for many features (meta tags, image optimizer, blog posts, broken links, etc.) but only the Schema/Structured Data feature is active. All other features are excluded from this atlas.\n",
+  "glossary_md": "# Glossary\n\n> Business terms used in Webrex: AI SEO Schema, JSON-LD.\n> Grows over time as screens are documented.\n\n| Term                   | Definition                                                                                                                           |\n| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |\n| Schema markup          | Structured data added to web pages that helps search engines understand the content, enabling rich results in Google Search          |\n| JSON-LD                | JavaScript Object Notation for Linked Data: the format used to embed structured data in web pages via a script tag                   |\n| Rich result            | An enhanced Google Search result that shows extra information (star ratings, prices, FAQ dropdowns, recipe cards, video thumbnails)  |\n| Snippet                | A content entry (FAQ, Video, or Recipe) that the merchant creates in the app and attaches to a product, collection, article, or page |\n| Static FAQ set         | A reusable set of FAQ questions that can be displayed on the homepage or attached to multiple resources                              |\n| Theme app block        | A Shopify mechanism that injects app content into a store's theme without editing code. Merchants enable it in the theme editor.     |\n| Market schema          | Country-specific structured data for shipping and return policies, used for international stores                                     |\n| Metafield              | A Shopify data storage mechanism used to attach structured data to products, collections, and other resources                        |\n| Rich result monitoring | Tracking whether Google has recognized and displays the structured data as rich results                                              |\n| Breadcrumb             | A navigation aid that shows the hierarchy of pages (Home > Category > Product), also rendered as structured data for Google          |\n",
+  "screens": [
+    {
+      "id": "content-schema",
+      "name": "FAQs & Content Schema",
+      "route": "/content-schema",
+      "tier": "Important",
+      "path": "screens/content-schema",
+      "screen_type": "route-hub",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "Navigation hub for snippet-based schema types: FAQ, Video, Recipe. Select a type and navigate to its dedicated editor.",
+        "jtbd": "Choose which content schema type to create and navigate to its editor.",
+        "business_value": "Entry point for the most visually compelling Google rich results. FAQ dropdowns, video thumbnails, and recipe cards drive higher CTR."
+      },
+      "controls": [],
+      "actions": [
+        {
+          "id": "select-snippet-card",
+          "label": "Click snippet card",
+          "type": "click",
+          "opens": {
+            "type": "panel",
+            "target_screen_id": null
+          }
+        },
+        {
+          "id": "create-faq",
+          "label": "Create (FAQ)",
+          "type": "button",
+          "opens": {
+            "type": "route",
+            "target_screen_id": "content-schema-faq"
+          }
+        },
+        {
+          "id": "create-video",
+          "label": "Create (Video)",
+          "type": "button",
+          "opens": {
+            "type": "route",
+            "target_screen_id": "content-schema-video"
+          }
+        },
+        {
+          "id": "create-recipe",
+          "label": "Create (Recipe)",
+          "type": "button",
+          "opens": {
+            "type": "route",
+            "target_screen_id": "content-schema-recipe"
+          }
+        }
+      ],
+      "states": [
+        "empty",
+        "loading",
+        "errors"
+      ],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/SchemaSetUp.jsx"
+      ],
+      "related_screens": [
+        "schema-markup",
+        "pricing"
+      ],
+      "navigation": {
+        "linked_screens": [
+          {
+            "screen_id": "content-schema-faq",
+            "label": "FAQ Snippet Editor",
+            "via": "Create button"
+          },
+          {
+            "screen_id": "content-schema-video",
+            "label": "Video Snippet Editor",
+            "via": "Create button"
+          },
+          {
+            "screen_id": "content-schema-recipe",
+            "label": "Recipe Snippet Editor",
+            "via": "Create button"
+          },
+          {
+            "screen_id": "pricing",
+            "label": "Pricing",
+            "via": "Plan gate on Free plan"
+          }
+        ],
+        "linked_from": [
+          {
+            "screen_id": "schema-markup",
+            "via": "Create button on snippet schemas",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "schema-markup",
+            "via": "create-snippet",
+            "kind": "opens"
+          },
+          {
+            "screen_id": "schema-card-list",
+            "via": "create-snippet",
+            "kind": "opens"
+          }
+        ],
+        "linked_from_authored": [
+          "home",
+          "navigation-menu",
+          "schema-markup"
+        ]
+      },
+      "generated_at": "2026-06-24",
+      "children": [
+        "content-schema-faq",
+        "content-schema-recipe",
+        "content-schema-video"
+      ]
+    },
+    {
+      "id": "content-schema-faq",
+      "name": "FAQ Snippet Editor",
+      "route": "/content-schema/productFAQ",
+      "tier": "Standard",
+      "path": "screens/content-schema-faq",
+      "screen_type": "route-hub",
+      "parent_screen_id": "content-schema",
+      "purpose": {
+        "what": "Full-featured editor for FAQ structured data. Create Q&A pairs, attach to resources, manage reusable sets, CSV import/export, AI generation, and storefront display setup.",
+        "jtbd": "Add FAQ rich results to products and pages so they show expandable Q&A in Google Search.",
+        "business_value": "FAQ rich results are the most visible content schema type. AI generation and CSV import enable scale. Reusable sets reduce maintenance. Storefront display doubles the content's value."
+      },
+      "controls": [
+        {
+          "id": "resource-tabs",
+          "label": "Resource type tabs",
+          "type": "tabs",
+          "options": [
+            {
+              "value": "staticFaq",
+              "label": "Homepage & reusable FAQs",
+              "effect": "Shows reusable FAQ sets table"
+            },
+            {
+              "value": "product",
+              "label": "Products",
+              "effect": "Shows FAQ entries attached to products"
+            },
+            {
+              "value": "collection",
+              "label": "Collections",
+              "effect": "Shows FAQ entries attached to collections"
+            },
+            {
+              "value": "article",
+              "label": "Articles",
+              "effect": "Shows FAQ entries attached to articles"
+            },
+            {
+              "value": "page",
+              "label": "Pages",
+              "effect": "Shows FAQ entries attached to pages"
+            },
+            {
+              "value": "storefrontSetup",
+              "label": "Show FAQs on store",
+              "effect": "Shows theme setup guide"
+            },
+            {
+              "value": "bulkOperations",
+              "label": "Bulk operation",
+              "effect": "Shows CSV import history"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "create-faq",
+          "label": "Create FAQ schema",
+          "type": "button",
+          "opens": {
+            "type": "modal",
+            "target_screen_id": "faq-form-modal"
+          }
+        },
+        {
+          "id": "import-csv",
+          "label": "Import CSV",
+          "type": "button",
+          "opens": {
+            "type": "modal",
+            "target_screen_id": "csv-import-modal"
+          }
+        }
+      ],
+      "states": [
+        "empty",
+        "loading",
+        "errors"
+      ],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [
+        {
+          "service": "Internal API",
+          "endpoint": "POST /list/faq-snippet/{resourceType}",
+          "purpose": "Fetch FAQ entries per resource type",
+          "auth": "session_token"
+        },
+        {
+          "service": "Internal API",
+          "endpoint": "POST /faq-snippet",
+          "purpose": "Create or update FAQ entry",
+          "auth": "session_token"
+        },
+        {
+          "service": "Internal API",
+          "endpoint": "POST /delete/faq-snippet",
+          "purpose": "Delete FAQ entry",
+          "auth": "session_token"
+        },
+        {
+          "service": "Internal API",
+          "endpoint": "POST /generate-faq-ai",
+          "purpose": "AI-generate FAQ questions and answers",
+          "auth": "session_token"
+        },
+        {
+          "service": "Internal API",
+          "endpoint": "POST /exportFaqCsv",
+          "purpose": "Export selected FAQs to CSV",
+          "auth": "session_token"
+        },
+        {
+          "service": "Internal API",
+          "endpoint": "POST /importFaqCsvBulk",
+          "purpose": "Bulk import FAQs from CSV file",
+          "auth": "session_token"
+        }
+      ],
+      "code_files": [
+        "client/Pages/Schema/Snippet/ProductFAQSnippet.jsx",
+        "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+      ],
+      "related_screens": [
+        "content-schema",
+        "content-schema-video",
+        "content-schema-recipe",
+        "pricing"
+      ],
+      "navigation": {
+        "linked_screens": [
+          {
+            "screen_id": "faq-snippet-table",
+            "label": "FAQ Snippet Table",
+            "via": "resource tabs"
+          },
+          {
+            "screen_id": "faq-form-modal",
+            "label": "FAQ Form Popup",
+            "via": "Create button or Edit row action"
+          },
+          {
+            "screen_id": "csv-import-modal",
+            "label": "CSV Import Popup",
+            "via": "Import CSV button"
+          },
+          {
+            "screen_id": "static-faq-tab",
+            "label": "Static FAQ Tab",
+            "via": "Homepage & reusable FAQs tab"
+          },
+          {
+            "screen_id": "storefront-setup-tab",
+            "label": "Storefront Setup",
+            "via": "Show FAQs on store tab"
+          },
+          {
+            "screen_id": "bulk-operations-tab",
+            "label": "Bulk Operations",
+            "via": "Bulk operation tab"
+          },
+          {
+            "screen_id": "pricing",
+            "label": "Pricing",
+            "via": "upgrade prompts"
+          }
+        ],
+        "linked_from": [
+          {
+            "screen_id": "content-schema",
+            "via": "Create button",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "content-schema",
+            "via": "create-faq",
+            "kind": "opens"
+          },
+          {
+            "screen_id": "schema-card-list",
+            "via": "Create button",
+            "kind": "navigates"
+          }
+        ],
+        "linked_from_authored": [
+          "content-schema",
+          "schema-markup"
+        ]
+      },
+      "generated_at": "2026-06-24",
+      "children": [
+        "bulk-operations-tab",
+        "csv-import-modal",
+        "faq-form-modal",
+        "faq-snippet-table",
+        "static-faq-tab",
+        "storefront-setup-tab"
+      ]
+    },
+    {
+      "id": "bulk-operations-tab",
+      "name": "Bulk Operations",
+      "route": "/content-schema/productFAQ",
+      "tier": "Standard",
+      "path": "screens/content-schema-faq/bulk-operations-tab",
+      "screen_type": "tab",
+      "parent_screen_id": "content-schema-faq",
+      "purpose": {
+        "what": "History and status tracker for CSV bulk imports with row-by-row detail drilldown.",
+        "jtbd": "Monitor bulk import progress and troubleshoot failed rows.",
+        "business_value": "Visibility into bulk operations. Enables confident large-scale FAQ management."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/FAQBulkOperationTable.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [
+          {
+            "screen_id": "content-schema-faq",
+            "via": "Bulk operation tab",
+            "kind": "navigates"
+          }
+        ],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "csv-import-modal",
+      "name": "CSV Import Popup",
+      "route": "/content-schema/productFAQ",
+      "tier": "Standard",
+      "path": "screens/content-schema-faq/csv-import-modal",
+      "screen_type": "modal",
+      "parent_screen_id": "content-schema-faq",
+      "purpose": {
+        "what": "Bulk import FAQ entries from a CSV file with validation and sample template download.",
+        "jtbd": "Create FAQ entries for many resources at once instead of one by one.",
+        "business_value": "Scale FAQ creation across entire catalog. Essential for stores with 100+ products."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/FaqCsvImportModal.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [
+          {
+            "screen_id": "content-schema-faq",
+            "via": "Import CSV button",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "content-schema-faq",
+            "via": "import-csv",
+            "kind": "opens"
+          }
+        ],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "faq-form-modal",
+      "name": "FAQ Form Popup",
+      "route": "/content-schema/productFAQ",
+      "tier": "Standard",
+      "path": "screens/content-schema-faq/faq-form-modal",
+      "screen_type": "modal",
+      "parent_screen_id": "content-schema-faq",
+      "purpose": {
+        "what": "Create or edit FAQ question-answer pairs for a product, collection, article, or page. Includes AI generation.",
+        "jtbd": "Add FAQ content that generates rich results in Google Search.",
+        "business_value": "Primary content creation surface. AI generation enables scale without manual writing effort."
+      },
+      "controls": [
+        {
+          "id": "resource-picker",
+          "label": "Product/Collection/Article/Page",
+          "type": "search-autocomplete"
+        },
+        {
+          "id": "faq-title",
+          "label": "Title",
+          "type": "text-input"
+        },
+        {
+          "id": "faq-pairs",
+          "label": "FAQ question-answer pairs",
+          "type": "dynamic-array"
+        }
+      ],
+      "actions": [
+        {
+          "id": "generate-ai",
+          "label": "Generate (AI)",
+          "type": "button",
+          "opens": null
+        },
+        {
+          "id": "save",
+          "label": "Save",
+          "type": "button",
+          "opens": null
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "type": "button",
+          "opens": null
+        }
+      ],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [
+        {
+          "service": "Internal API",
+          "endpoint": "POST /faq-snippet",
+          "purpose": "Save FAQ entry",
+          "auth": "session_token"
+        },
+        {
+          "service": "Internal API",
+          "endpoint": "POST /generate-faq-ai",
+          "purpose": "AI FAQ generation",
+          "auth": "session_token"
+        },
+        {
+          "service": "Shopify Metafield API",
+          "endpoint": "metafield write",
+          "purpose": "Store FAQ JSON-LD on resource",
+          "auth": "session_token"
+        }
+      ],
+      "code_files": [
+        "client/Pages/Schema/Snippet/CommonSnippet.jsx",
+        "client/Assets/Mocks/Schema/AdvancedSchema/ProductFAQSchema.mock.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [
+          {
+            "screen_id": "content-schema-faq",
+            "via": "Create button or Edit row action",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "content-schema-faq",
+            "via": "create-faq",
+            "kind": "opens"
+          },
+          {
+            "screen_id": "faq-snippet-table",
+            "via": "edit-row",
+            "kind": "opens"
+          }
+        ],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "faq-snippet-table",
+      "name": "FAQ Snippet Table",
+      "route": "/content-schema/productFAQ",
+      "tier": "Standard",
+      "path": "screens/content-schema-faq/faq-snippet-table",
+      "screen_type": "tab",
+      "parent_screen_id": "content-schema-faq",
+      "purpose": {
+        "what": "Data table listing FAQ entries per resource type with search, row actions, bulk selection, and CSV export.",
+        "jtbd": "View, find, edit, delete, and export FAQ entries across products, collections, articles, and pages.",
+        "business_value": "Central management view for all FAQ content. Search and bulk export enable efficient catalog-wide FAQ management."
+      },
+      "controls": [
+        {
+          "id": "search-filter",
+          "label": "Search",
+          "type": "text-input"
+        },
+        {
+          "id": "row-checkboxes",
+          "label": "Select rows",
+          "type": "checkbox"
+        }
+      ],
+      "actions": [
+        {
+          "id": "edit-row",
+          "label": "Edit",
+          "type": "button",
+          "opens": {
+            "type": "modal",
+            "target_screen_id": "faq-form-modal"
+          }
+        },
+        {
+          "id": "delete-row",
+          "label": "Delete",
+          "type": "button",
+          "opens": {
+            "type": "modal",
+            "target_screen_id": null
+          }
+        },
+        {
+          "id": "export-csv",
+          "label": "Export CSV",
+          "type": "bulk-action",
+          "opens": null
+        }
+      ],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [
+          {
+            "screen_id": "content-schema-faq",
+            "via": "resource tabs",
+            "kind": "navigates"
+          }
+        ],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "static-faq-tab",
+      "name": "Homepage & Reusable FAQs",
+      "route": "/content-schema/productFAQ",
+      "tier": "Standard",
+      "path": "screens/content-schema-faq/static-faq-tab",
+      "screen_type": "tab",
+      "parent_screen_id": "content-schema-faq",
+      "purpose": {
+        "what": "Manage reusable FAQ sets with display rules for homepage, products, collections, pages, and articles.",
+        "jtbd": "Write FAQ content once and display it across multiple store pages automatically.",
+        "business_value": "Eliminates duplicate FAQ maintenance. Store-wide FAQ content managed in one place."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/StaticFaqSetTab.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [
+          {
+            "screen_id": "content-schema-faq",
+            "via": "Homepage & reusable FAQs tab",
+            "kind": "navigates"
+          }
+        ],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "storefront-setup-tab",
+      "name": "Show FAQs on Store",
+      "route": "/content-schema/productFAQ",
+      "tier": "Standard",
+      "path": "screens/content-schema-faq/storefront-setup-tab",
+      "screen_type": "tab",
+      "parent_screen_id": "content-schema-faq",
+      "purpose": {
+        "what": "Step-by-step guide for adding visible FAQ sections to the Shopify theme on each page type.",
+        "jtbd": "Make FAQ content visible to store visitors (not just in Google structured data).",
+        "business_value": "Doubles FAQ content value: Google rich results AND on-site customer experience. Reduces support tickets."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/FaqStorefrontSetupTab.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [
+          {
+            "screen_id": "content-schema-faq",
+            "via": "Show FAQs on store tab",
+            "kind": "navigates"
+          }
+        ],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "content-schema-recipe",
+      "name": "Recipe Snippet Editor",
+      "route": "/content-schema/recipe",
+      "tier": "Standard",
+      "path": "screens/content-schema-recipe",
+      "screen_type": "route-hub",
+      "parent_screen_id": "content-schema",
+      "purpose": {
+        "what": "Create and manage Recipe structured data snippets attached to products, collections, and articles. Three resource tabs, create/edit modal with image picker, nested time fields, dynamic ingredient/instruction arrays, rating, and embedded video. Delete confirmation.",
+        "jtbd": "Add recipe rich snippet schema to store pages so recipes appear with ingredients, cook time, ratings, and images in Google Search.",
+        "business_value": "Recipe rich results show cards with ingredients, cooking time, and ratings directly in search results. High-impact for food, beauty, and DIY stores."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/RecipeRichSnippet.jsx",
+        "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [
+          {
+            "screen_id": "content-schema",
+            "via": "Create button",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "content-schema",
+            "via": "create-recipe",
+            "kind": "opens"
+          },
+          {
+            "screen_id": "schema-card-list",
+            "via": "Create button",
+            "kind": "navigates"
+          }
+        ],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": [
+        "recipe-form-modal",
+        "recipe-snippet-table"
+      ]
+    },
+    {
+      "id": "recipe-form-modal",
+      "name": "Recipe Form Popup",
+      "route": "/content-schema/recipe",
+      "tier": "Standard",
+      "path": "screens/content-schema-recipe/recipe-form-modal",
+      "screen_type": "modal",
+      "parent_screen_id": "content-schema-recipe",
+      "purpose": {
+        "what": "Create/edit modal with image picker, resource search, recipe details (name, author, description), three nested time objects (prep/cook/total with day/hours/minutes), categorization fields (keywords, yield, category, cuisine, nutrition), dynamic ingredient array, dynamic instruction array (name, text, URL, image per step), rating fields, and nested video object. Plan-gated save with Shopify save-bar.",
+        "jtbd": "Fill in recipe metadata once so the app injects Recipe JSON-LD into the resource's page for Google rich results.",
+        "business_value": "Most complex form in the content snippet editors. Captures all Google Recipe schema fields including images, times, ingredients, instructions, and video."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/CommonSnippet.jsx",
+        "client/Assets/Mocks/Schema/AdvancedSchema/RecipeRichSchema.mock.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "recipe-snippet-table",
+      "name": "Recipe Snippet Table",
+      "route": "/content-schema/recipe",
+      "tier": "Standard",
+      "path": "screens/content-schema-recipe/recipe-snippet-table",
+      "screen_type": "section",
+      "parent_screen_id": "content-schema-recipe",
+      "purpose": {
+        "what": "Paginated, searchable IndexTable listing recipe snippets per resource tab (Products, Collections, Articles). Each row shows resource name, recipe name, ingredient count, instruction count, and Edit/Delete actions.",
+        "jtbd": "See all recipe snippets for a resource type and quickly find, edit, or delete specific entries.",
+        "business_value": "Central overview of recipe structured data. Ingredient and instruction counts provide quick quality signals."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "content-schema-video",
+      "name": "Video Snippet Editor",
+      "route": "/content-schema/video",
+      "tier": "Standard",
+      "path": "screens/content-schema-video",
+      "screen_type": "route-hub",
+      "parent_screen_id": "content-schema",
+      "purpose": {
+        "what": "Create and manage Video structured data snippets attached to products, collections, articles, and pages. Four resource tabs, create/edit modal, theme block status banner, and delete confirmation.",
+        "jtbd": "Add video rich snippet schema to store pages so videos appear with thumbnails, duration, and descriptions in Google Search.",
+        "business_value": "Video rich results increase visibility in Google Search, Images, and Discover. Merchants attach video metadata to any resource type for structured data eligibility."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/VideoRichSnippet.jsx",
+        "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [
+          {
+            "screen_id": "content-schema",
+            "via": "Create button",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "content-schema",
+            "via": "create-video",
+            "kind": "opens"
+          },
+          {
+            "screen_id": "schema-card-list",
+            "via": "Create button",
+            "kind": "navigates"
+          }
+        ],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": [
+        "video-form-modal",
+        "video-snippet-table"
+      ]
+    },
+    {
+      "id": "video-form-modal",
+      "name": "Video Form Popup",
+      "route": "/content-schema/video",
+      "tier": "Standard",
+      "path": "screens/content-schema-video/video-form-modal",
+      "screen_type": "modal",
+      "parent_screen_id": "content-schema-video",
+      "purpose": {
+        "what": "Create/edit modal with resource search and 8 video fields (title, alternate title, description, specific description, video URL, thumbnail URL, embed URL, duration, upload date). Plan-gated save with Shopify save-bar integration.",
+        "jtbd": "Fill in video metadata once so the app injects VideoObject JSON-LD into the resource's page for Google rich results.",
+        "business_value": "Primary data-entry surface for Video structured data. Captures all Google-required VideoObject fields in a single form."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/CommonSnippet.jsx",
+        "client/Assets/Mocks/Schema/AdvancedSchema/VideoRichSchema.mock.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "video-snippet-table",
+      "name": "Video Snippet Table",
+      "route": "/content-schema/video",
+      "tier": "Standard",
+      "path": "screens/content-schema-video/video-snippet-table",
+      "screen_type": "section",
+      "parent_screen_id": "content-schema-video",
+      "purpose": {
+        "what": "Paginated, searchable IndexTable listing video snippets per resource tab (Products, Collections, Articles, Pages). Each row shows resource name, video title, content URL, and Edit/Delete actions.",
+        "jtbd": "See all video snippets for a resource type and quickly find, edit, or delete specific entries.",
+        "business_value": "Central overview of video structured data. Search and per-resource filtering help merchants manage video snippets at scale."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "feedback-review",
+      "name": "Feedback & Review",
+      "route": [
+        "/feedback",
+        "/review"
+      ],
+      "tier": "Standard",
+      "path": "screens/feedback-review",
+      "screen_type": "route",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "Two standalone pages: /feedback embeds a Frill widget for feature requests and roadmap voting; /review provides a star rating and text feedback form.",
+        "jtbd": "Collect product feedback and app store reviews from merchants to improve the product and build social proof.",
+        "business_value": "Feedback drives product roadmap decisions. Reviews improve app store ranking and conversion. Both reduce churn by giving merchants a voice."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Feedback/Feedback.jsx",
+        "client/Pages/Review/Review.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-25",
+      "children": []
+    },
+    {
+      "id": "fix-errors-duplicates",
+      "name": "Fix Errors & Duplicates",
+      "route": "/fix-errors-duplicates",
+      "tier": "Important",
+      "path": "screens/fix-errors-duplicates",
+      "screen_type": "route",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "One-click toggle to enable/disable automated schema error fixing and duplicate removal. Warning banner explains the problem, toggle activates 24/7 background cleanup, and two educational cards link to help center articles.",
+        "jtbd": "Fix outdated and duplicate schema markup from themes and other apps that prevents Google from showing rich results.",
+        "business_value": "30-40% of stores have schema errors from themes/apps. One-click cleanup removes the barrier to rich results eligibility."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/SchemaError.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "home-dashboard",
+      "name": "Dashboard",
+      "route": "/",
+      "tier": "Critical",
+      "path": "screens/home-dashboard",
+      "screen_type": "route-hub",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "Landing page after login. Shows AI-readiness score, SERP preview, schema status across all types, theme extension status, and quick-start CTA.",
+        "jtbd": "Understand my store's schema health at a glance and know what to do next.",
+        "business_value": "First screen merchants see. Drives activation by showing progress and next steps. AI-readiness score creates a completion drive."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Homepage/Homepage.jsx",
+        "client/Pages/Homepage/SchemaDashboard.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": [
+        "app-uninstall-modal",
+        "features-overview",
+        "schema-status"
+      ]
+    },
+    {
+      "id": "app-uninstall-modal",
+      "name": "App Uninstall Popup",
+      "route": "/",
+      "tier": "Critical",
+      "path": "screens/home-dashboard/app-uninstall-modal",
+      "screen_type": "modal",
+      "parent_screen_id": "home-dashboard",
+      "purpose": {
+        "what": "Multi-step uninstall flow with schema loss SERP preview, uninstall reason form, support CTAs, and link to Shopify's app removal page.",
+        "jtbd": "Uninstall the app — but see what you'll lose first and get help if there's a fixable issue.",
+        "business_value": "Last line of defense against uninstalls. SERP preview and support CTAs give merchants a reason to stay or get help instead of leaving."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/CommonComponents/AppStatus/AppUninstall.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "features-overview",
+      "name": "AI-Readiness Overview",
+      "route": "/",
+      "tier": "Critical",
+      "path": "screens/home-dashboard/features-overview",
+      "screen_type": "section",
+      "parent_screen_id": "home-dashboard",
+      "purpose": {
+        "what": "Circular progress score showing schema activation percentage alongside a live SERP preview of the merchant's product.",
+        "jtbd": "See at a glance how optimized my store is and what my listings look like in Google.",
+        "business_value": "Creates a completion drive (merchants want 100%) and provides visual proof of schema value via live SERP preview."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Homepage/components/FeaturesOverview.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "schema-status",
+      "name": "Schema Status",
+      "route": "/",
+      "tier": "Critical",
+      "path": "screens/home-dashboard/schema-status",
+      "screen_type": "section",
+      "parent_screen_id": "home-dashboard",
+      "purpose": {
+        "what": "Three-section card listing all schema types with Live/Off status badges and one-click Set up/Config/Create actions. Opens inline SchemaBase modals for config schemas.",
+        "jtbd": "See which schemas are active and quickly enable or configure any schema type from one place.",
+        "business_value": "Central activation hub. Reduces friction to enable schemas by putting all types in one list with instant action buttons."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Homepage/components/InstantSchemaSetup.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "learn-guides",
+      "name": "Learn & Guides",
+      "route": "/learn-guides",
+      "tier": "Standard",
+      "path": "screens/learn-guides",
+      "screen_type": "route",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "Static educational hub with 4 sections of help center articles about AI SEO, schema markup, and best practices. All links open external articles.",
+        "jtbd": "Help merchants understand AI SEO concepts and learn how to get the most from schema markup.",
+        "business_value": "Educates merchants on schema value, reducing support load and increasing feature adoption through self-service learning."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/LearnGuides.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-25",
+      "children": []
+    },
+    {
+      "id": "market-schema",
+      "name": "Market Schema",
+      "route": "/market-schema",
+      "tier": "Important",
+      "path": "screens/market-schema",
+      "screen_type": "route-hub",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "Configure country-specific shipping and return policy structured data for Shopify Markets. Two tabs: Markets (per-market cards with per-country shipping/return tables) and Default Settings (fallback policies). Add Market and Sync Shipping modals. Per-country edit modals for shipping rates and return policies.",
+        "jtbd": "Set up market-specific shipping and return schema so Google shows accurate delivery and return information per country in search results.",
+        "business_value": "Market-based schema lets merchants show country-specific shipping costs, delivery times, and return policies in Google Search — a competitive advantage for international stores."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/MarketSchema/MarketSchemaPage.jsx",
+        "client/Pages/Schema/MarketSchema/MarketsTab.jsx",
+        "client/Pages/Schema/MarketSchema/DefaultSettingsTab.jsx",
+        "client/Pages/Schema/MarketSchema/MarketCard.jsx",
+        "client/Pages/Schema/MarketSchema/AddMarketModal.jsx",
+        "client/Pages/Schema/MarketSchema/SyncShippingModal.jsx",
+        "client/Pages/Schema/MarketSchema/SchemaTable.jsx",
+        "client/Pages/Schema/MarketSchema/SchemaSectionCard.jsx",
+        "client/Pages/Schema/MarketSchema/SchemaToggleCard.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": [
+        "add-market-modal",
+        "default-settings-tab",
+        "markets-tab"
+      ]
+    },
+    {
+      "id": "add-market-modal",
+      "name": "Add Market Popup",
+      "route": "/market-schema",
+      "tier": "Important",
+      "path": "screens/market-schema/add-market-modal",
+      "screen_type": "modal",
+      "parent_screen_id": "market-schema",
+      "purpose": {
+        "what": "Multi-select modal for adding Shopify Markets to the market schema configuration. Plan-aware limit enforcement with tier-specific upsell. Stages changes via SaveBar.",
+        "jtbd": "Choose which Shopify Markets to configure country-specific shipping and return schema for.",
+        "business_value": "Entry point for market schema activation. Plan-aware limits drive upgrades while the staging pattern prevents accidental changes."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/MarketSchema/AddMarketModal.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "default-settings-tab",
+      "name": "Default Settings Tab",
+      "route": "/market-schema",
+      "tier": "Important",
+      "path": "screens/market-schema/default-settings-tab",
+      "screen_type": "tab",
+      "parent_screen_id": "market-schema",
+      "purpose": {
+        "what": "Read-only view of default shipping and return policy data (from ProductMerchant schema) with inline SchemaBase config modal. Schema toggle card for Product/Review status. Fallback policies for countries without per-country overrides.",
+        "jtbd": "View and configure the baseline shipping and return policies that apply to all countries without specific overrides.",
+        "business_value": "Reduces per-country configuration effort. Merchants set sensible defaults once, then only override where needed."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/MarketSchema/DefaultSettingsTab.jsx",
+        "client/Pages/Schema/MarketSchema/SchemaToggleCard.jsx",
+        "client/Pages/Schema/MarketSchema/SchemaSectionCard.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "markets-tab",
+      "name": "Markets Tab",
+      "route": "/market-schema",
+      "tier": "Important",
+      "path": "screens/market-schema/markets-tab",
+      "screen_type": "tab",
+      "parent_screen_id": "market-schema",
+      "purpose": {
+        "what": "List of added markets as collapsible cards, each with per-country Languages (read-only), Shipping Details (editable), and Return Policy Details (editable) tables. Schema toggle card for Product/Review status. Remove market confirmation. Feature-locked and empty states.",
+        "jtbd": "View and edit per-country shipping rates and return policies for each Shopify Market.",
+        "business_value": "Primary editing surface for market-specific structured data. Per-country granularity lets merchants show accurate delivery/return info per country in Google Search."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/MarketSchema/MarketsTab.jsx",
+        "client/Pages/Schema/MarketSchema/MarketCard.jsx",
+        "client/Pages/Schema/MarketSchema/SchemaSectionCard.jsx",
+        "client/Pages/Schema/MarketSchema/SchemaTable.jsx",
+        "client/Pages/Schema/MarketSchema/SchemaToggleCard.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "onboarding",
+      "name": "Onboarding",
+      "route": "",
+      "tier": "Standard",
+      "path": "screens/onboarding",
+      "screen_type": "modal",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "First-run modal that shows on app install. Single step: book a free schema audit demo via Cal.com embed. On finish, auto-enables Product and Breadcrumb schemas.",
+        "jtbd": "Get new merchants started with a guided onboarding that books a support demo and activates core schemas automatically.",
+        "business_value": "Reduces time-to-value by auto-enabling key schemas on first run and connecting merchants with support early to reduce churn."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Homepage/InitialOnboarding.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-25",
+      "children": []
+    },
+    {
+      "id": "pricing",
+      "name": "Pricing",
+      "route": "/pricing",
+      "tier": "Critical",
+      "path": "screens/pricing",
+      "screen_type": "route-hub",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "Plan management page with card grid view, feature comparison table, billing interval toggle, and subscription actions (upgrade, downgrade, cancel, buy credits).",
+        "jtbd": "Choose, change, or cancel my subscription plan.",
+        "business_value": "Primary revenue conversion surface. Multi-step retention flows minimize churn from the #1 uninstall reason (pricing)."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Pricing/TabularPricing.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [
+          {
+            "screen_id": "content-schema",
+            "via": "Plan gate on Free plan",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "content-schema-faq",
+            "via": "upgrade prompts",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "schema-markup",
+            "via": "PremiumButton on locked schemas",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "schema-card-list",
+            "via": "PremiumButton on locked schemas",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "schema-config-modal",
+            "via": "Unlock Paid Feature button",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "schema-config-modal",
+            "via": "unlock-paid-feature",
+            "kind": "opens"
+          }
+        ],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": [
+        "buy-credit-modal",
+        "comparison-table",
+        "downgrade-offer-modal",
+        "plan-cancel-modal",
+        "plan-cards"
+      ]
+    },
+    {
+      "id": "buy-credit-modal",
+      "name": "Buy Credit Popup",
+      "route": "/pricing",
+      "tier": "Critical",
+      "path": "screens/pricing/buy-credit-modal",
+      "screen_type": "modal",
+      "parent_screen_id": "pricing",
+      "purpose": {
+        "what": "One-time AI token purchase popup with token amount input, calculated price, and Shopify one-time charge flow.",
+        "jtbd": "Buy additional AI tokens when I've used my monthly allocation.",
+        "business_value": "Incremental revenue from power users who consume AI tokens faster than their plan replenishes."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Pricing/BuyMoreCredit.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "comparison-table",
+      "name": "Feature Comparison Table",
+      "route": "/pricing",
+      "tier": "Critical",
+      "path": "screens/pricing/comparison-table",
+      "screen_type": "tab",
+      "parent_screen_id": "pricing",
+      "purpose": {
+        "what": "Full feature-by-feature comparison table across all plans with collapsible categories and per-plan promo code input.",
+        "jtbd": "See exactly which features are included in each plan before deciding.",
+        "business_value": "Reduces upgrade hesitation by making feature differences explicit. Promo code input drives discount-driven conversions."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Pricing/TabularPricing.jsx",
+        "client/Pages/Pricing/SinglePlanHeading.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "downgrade-offer-modal",
+      "name": "Downgrade Offer Popup",
+      "route": "/pricing",
+      "tier": "Critical",
+      "path": "screens/pricing/downgrade-offer-modal",
+      "screen_type": "modal",
+      "parent_screen_id": "pricing",
+      "purpose": {
+        "what": "Retention popup shown when a merchant tries to switch to a lower-tier plan, offering a 50% lifetime discount on their current plan as an alternative.",
+        "jtbd": "Intercept downgrade attempts with a better-value counter-offer on the current plan.",
+        "business_value": "Prevents revenue loss from downgrades by offering a discount that still exceeds the lower plan's revenue."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Pricing/DownGradePlanPopup.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "plan-cancel-modal",
+      "name": "Plan Cancel Popup",
+      "route": "/pricing",
+      "tier": "Critical",
+      "path": "screens/pricing/plan-cancel-modal",
+      "screen_type": "modal",
+      "parent_screen_id": "pricing",
+      "purpose": {
+        "what": "Multi-step cancellation flow with schema loss warning, cancel reason form, optional trial extension, retention discount, and confirm-cancel with risk summary.",
+        "jtbd": "Cancel my subscription — but the app tries to retain me with offers and risk education.",
+        "business_value": "Primary churn defense. Retention discount (20-50%), trial extension, and schema loss visualization keep merchants subscribed."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Pricing/PlanCancelModel.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "plan-cards",
+      "name": "Plan Cards",
+      "route": "/pricing",
+      "tier": "Critical",
+      "path": "screens/pricing/plan-cards",
+      "screen_type": "tab",
+      "parent_screen_id": "pricing",
+      "purpose": {
+        "what": "Card grid displaying all available plans with pricing, feature highlights, and subscription CTAs.",
+        "jtbd": "Quickly compare plans and start a free trial or subscribe.",
+        "business_value": "Primary upgrade conversion surface. Visual card layout makes plan differences scannable at a glance."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Pricing/CardPricing.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "schema-markup",
+      "name": "Schema Markup",
+      "route": "/schema-markup",
+      "tier": "Critical",
+      "path": "screens/schema-markup",
+      "screen_type": "route-hub",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "Main control center for all structured data types. Shows schema list with status, preview panel, and configuration popups.",
+        "jtbd": "Enable, configure, and monitor all structured data types for the store to get Google rich results.",
+        "business_value": "One-time setup screen that drives rich result eligibility. Preview builds merchant confidence. Plan gating here is the primary Free-to-Growth conversion driver."
+      },
+      "controls": [],
+      "actions": [
+        {
+          "id": "select-schema-card",
+          "label": "Click schema card",
+          "type": "click",
+          "opens": {
+            "type": "panel",
+            "target_screen_id": "schema-preview-panel"
+          }
+        },
+        {
+          "id": "setup-schema",
+          "label": "Set up / Config",
+          "type": "button",
+          "opens": {
+            "type": "modal",
+            "target_screen_id": "schema-config-modal"
+          }
+        },
+        {
+          "id": "create-snippet",
+          "label": "Create",
+          "type": "button",
+          "opens": {
+            "type": "route",
+            "target_screen_id": "content-schema"
+          }
+        }
+      ],
+      "states": [
+        "empty",
+        "loading",
+        "errors"
+      ],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [
+        {
+          "service": "Shopify Private Metafield",
+          "endpoint": "POST /private-metafield/post",
+          "purpose": "Store schema on/off states and configuration values",
+          "auth": "session_token"
+        },
+        {
+          "service": "Internal API",
+          "endpoint": "POST /get/schema/meta/product",
+          "purpose": "Fetch product preview data for the preview panel",
+          "auth": "session_token"
+        }
+      ],
+      "code_files": [
+        "client/Pages/Schema/SchemaSetUp.jsx"
+      ],
+      "related_screens": [
+        "content-schema",
+        "pricing",
+        "market-schema"
+      ],
+      "navigation": {
+        "linked_screens": [
+          {
+            "screen_id": "schema-card-list",
+            "label": "Schema Card List",
+            "via": "left column"
+          },
+          {
+            "screen_id": "schema-preview-panel",
+            "label": "Schema Preview Panel",
+            "via": "right column"
+          },
+          {
+            "screen_id": "schema-config-modal",
+            "label": "Schema Config Popup",
+            "via": "Set up / Config button"
+          },
+          {
+            "screen_id": "content-schema",
+            "label": "Content Schema",
+            "via": "Create button on snippet schemas"
+          },
+          {
+            "screen_id": "pricing",
+            "label": "Pricing",
+            "via": "PremiumButton on locked schemas"
+          }
+        ],
+        "linked_from": [
+          {
+            "screen_id": "schema-config-modal",
+            "via": "turn-on",
+            "kind": "outcome"
+          },
+          {
+            "screen_id": "schema-config-modal",
+            "via": "turn-off",
+            "kind": "outcome"
+          },
+          {
+            "screen_id": "schema-config-modal",
+            "via": "cancel",
+            "kind": "outcome"
+          }
+        ],
+        "linked_from_authored": [
+          "home",
+          "navigation-menu"
+        ]
+      },
+      "generated_at": "2026-06-24",
+      "children": [
+        "schema-card-list",
+        "schema-config-modal",
+        "schema-preview-panel"
+      ]
+    },
+    {
+      "id": "schema-card-list",
+      "name": "Schema Card List",
+      "route": "/schema-markup",
+      "tier": "Critical",
+      "path": "screens/schema-markup/schema-card-list",
+      "screen_type": "right-panel",
+      "parent_screen_id": "schema-markup",
+      "purpose": {
+        "what": "Scrollable list of all schema type cards with status badges and action buttons.",
+        "jtbd": "See which schema types are active and access their configuration or content editor.",
+        "business_value": "At-a-glance structured data dashboard. Free schemas first for immediate value, paid schemas below for upgrade motivation."
+      },
+      "controls": [],
+      "actions": [
+        {
+          "id": "select-card",
+          "label": "Click schema card",
+          "type": "click",
+          "opens": {
+            "type": "panel",
+            "target_screen_id": "schema-preview-panel"
+          }
+        },
+        {
+          "id": "setup-config",
+          "label": "Set up / Config",
+          "type": "button",
+          "opens": {
+            "type": "modal",
+            "target_screen_id": "schema-config-modal"
+          }
+        },
+        {
+          "id": "create-snippet",
+          "label": "Create",
+          "type": "button",
+          "opens": {
+            "type": "route",
+            "target_screen_id": "content-schema"
+          }
+        }
+      ],
+      "states": [
+        "empty",
+        "loading",
+        "errors"
+      ],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Schema/SchemaSetUp.jsx"
+      ],
+      "related_screens": [
+        "schema-config-modal",
+        "schema-preview-panel"
+      ],
+      "navigation": {
+        "linked_screens": [
+          {
+            "screen_id": "schema-config-modal",
+            "label": "Schema Config Popup",
+            "via": "Set up / Config button"
+          },
+          {
+            "screen_id": "schema-preview-panel",
+            "label": "Schema Preview Panel",
+            "via": "Card selection"
+          },
+          {
+            "screen_id": "content-schema-faq",
+            "label": "FAQ Snippet Editor",
+            "via": "Create button"
+          },
+          {
+            "screen_id": "content-schema-video",
+            "label": "Video Snippet Editor",
+            "via": "Create button"
+          },
+          {
+            "screen_id": "content-schema-recipe",
+            "label": "Recipe Snippet Editor",
+            "via": "Create button"
+          },
+          {
+            "screen_id": "pricing",
+            "label": "Pricing",
+            "via": "PremiumButton on locked schemas"
+          }
+        ],
+        "linked_from": [
+          {
+            "screen_id": "schema-markup",
+            "via": "left column",
+            "kind": "navigates"
+          }
+        ],
+        "linked_from_authored": [
+          "schema-markup"
+        ]
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "schema-config-modal",
+      "name": "Schema Config Popup",
+      "route": "/schema-markup",
+      "tier": "Critical",
+      "path": "screens/schema-markup/schema-config-modal",
+      "screen_type": "modal",
+      "parent_screen_id": "schema-markup",
+      "purpose": {
+        "what": "Configuration popup for non-snippet schema types. Toggle on/off, fill in form fields, see live preview.",
+        "jtbd": "Enable a schema type and configure its settings in a one-time setup.",
+        "business_value": "Where the one-time setup happens. Free schemas get immediate value. Paid schema gating drives plan upgrades."
+      },
+      "controls": [
+        {
+          "id": "schema-toggle",
+          "label": "Turn on / Turn off",
+          "type": "toggle"
+        },
+        {
+          "id": "organization-form",
+          "label": "Organization schema configuration form",
+          "type": "form"
+        },
+        {
+          "id": "local-business-form",
+          "label": "LocalBusiness schema configuration form",
+          "type": "form"
+        },
+        {
+          "id": "product-merchant-form",
+          "label": "ProductMerchant schema configuration form",
+          "type": "form"
+        }
+      ],
+      "actions": [
+        {
+          "id": "turn-on",
+          "label": "Turn on",
+          "type": "button",
+          "opens": null,
+          "outcome": [
+            {
+              "on": "success",
+              "result": "toast",
+              "target_screen_id": "schema-markup",
+              "note": "Form values save first if the schema has a form, then it is enabled. Success toast, the popup closes, and the card in the list flips to 'Live'."
+            }
+          ]
+        },
+        {
+          "id": "turn-off",
+          "label": "Turn off",
+          "type": "button",
+          "opens": null,
+          "outcome": [
+            {
+              "on": "success",
+              "result": "toast",
+              "target_screen_id": "schema-markup",
+              "note": "Schema disabled. Success toast, the popup closes, and the card flips to 'Off'. Theme app block stops injecting this type."
+            }
+          ]
+        },
+        {
+          "id": "save",
+          "label": "Save",
+          "type": "button",
+          "opens": null,
+          "outcome": [
+            {
+              "on": "success",
+              "result": "toast",
+              "target_screen_id": null,
+              "note": "Form values validated and written to the Shopify private metafield. Success toast and the save bar disappears - the popup stays open."
+            }
+          ]
+        },
+        {
+          "id": "discard",
+          "label": "Discard",
+          "type": "button",
+          "opens": null,
+          "outcome": [
+            {
+              "on": "success",
+              "result": "in-page-update",
+              "target_screen_id": null,
+              "note": "All form fields reset to their last saved values and the save bar disappears. Popup stays open."
+            }
+          ]
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "type": "button",
+          "opens": null,
+          "outcome": [
+            {
+              "on": "cancel",
+              "result": "modal-close",
+              "target_screen_id": "schema-markup",
+              "note": "Popup closes without saving; any unsaved form changes are discarded."
+            }
+          ]
+        },
+        {
+          "id": "unlock-paid-feature",
+          "label": "Unlock Paid Feature",
+          "type": "button",
+          "opens": {
+            "type": "route",
+            "target_screen_id": "pricing"
+          }
+        },
+        {
+          "id": "run-rich-results-test",
+          "label": "Run Test / Validate with Google",
+          "type": "link",
+          "opens": {
+            "type": "external",
+            "target_screen_id": null
+          }
+        }
+      ],
+      "states": [
+        "empty",
+        "loading",
+        "errors"
+      ],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [
+        {
+          "service": "Shopify Private Metafield",
+          "endpoint": "POST /private-metafield/post",
+          "purpose": "Save schema on/off state and configuration values",
+          "auth": "session_token"
+        },
+        {
+          "service": "Google Rich Results Test",
+          "endpoint": "https://search.google.com/test/rich-results",
+          "purpose": "External validation of structured data",
+          "auth": "none"
+        }
+      ],
+      "code_files": [
+        "client/Pages/Schema/SchemaBase.jsx",
+        "client/Pages/Schema/SetUp.jsx",
+        "client/Pages/Schema/SchemaCriticalInfo.jsx"
+      ],
+      "related_screens": [
+        "schema-card-list",
+        "schema-preview-panel",
+        "market-schema",
+        "pricing"
+      ],
+      "navigation": {
+        "linked_screens": [
+          {
+            "screen_id": "pricing",
+            "label": "Pricing",
+            "via": "Unlock Paid Feature button"
+          }
+        ],
+        "linked_from": [
+          {
+            "screen_id": "schema-markup",
+            "via": "Set up / Config button",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "schema-markup",
+            "via": "setup-schema",
+            "kind": "opens"
+          },
+          {
+            "screen_id": "schema-card-list",
+            "via": "Set up / Config button",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "schema-card-list",
+            "via": "setup-config",
+            "kind": "opens"
+          }
+        ],
+        "linked_from_authored": [
+          "schema-card-list"
+        ]
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "schema-preview-panel",
+      "name": "Schema Preview Panel",
+      "route": "/schema-markup",
+      "tier": "Critical",
+      "path": "screens/schema-markup/schema-preview-panel",
+      "screen_type": "right-panel",
+      "parent_screen_id": "schema-markup",
+      "purpose": {
+        "what": "Sticky preview panel showing simulated Google Search result for the selected schema type.",
+        "jtbd": "See what structured data will look like in Google before enabling it.",
+        "business_value": "Visual confidence builder. Reduces support questions about whether setup is working."
+      },
+      "controls": [],
+      "actions": [
+        {
+          "id": "run-rich-results-test",
+          "label": "Run Test",
+          "type": "link",
+          "opens": {
+            "type": "external",
+            "target_screen_id": null
+          }
+        }
+      ],
+      "states": [
+        "empty",
+        "loading",
+        "errors"
+      ],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [
+        {
+          "service": "Internal API",
+          "endpoint": "POST /get/schema/meta/product",
+          "purpose": "Fetch product data for live preview",
+          "auth": "session_token"
+        },
+        {
+          "service": "Google Rich Results Test",
+          "endpoint": "https://search.google.com/test/rich-results",
+          "purpose": "External validation of structured data",
+          "auth": "none"
+        }
+      ],
+      "code_files": [
+        "client/Pages/Schema/SchemaSetUp.jsx",
+        "client/Pages/Schema/PreviewModal/BreadcrumbListPreview.jsx",
+        "client/Pages/Schema/PreviewModal/OrganizationPreview.jsx",
+        "client/Pages/Schema/PreviewModal/LocalBusinessPreview.jsx",
+        "client/Pages/Schema/PreviewModal/ProductMerchantPreview.jsx"
+      ],
+      "related_screens": [
+        "schema-card-list",
+        "schema-config-modal"
+      ],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [
+          {
+            "screen_id": "schema-markup",
+            "via": "right column",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "schema-markup",
+            "via": "select-schema-card",
+            "kind": "opens"
+          },
+          {
+            "screen_id": "schema-card-list",
+            "via": "Card selection",
+            "kind": "navigates"
+          },
+          {
+            "screen_id": "schema-card-list",
+            "via": "select-card",
+            "kind": "opens"
+          }
+        ],
+        "linked_from_authored": [
+          "schema-markup",
+          "schema-card-list"
+        ]
+      },
+      "generated_at": "2026-06-24",
+      "children": []
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "route": "/settings",
+      "tier": "Standard",
+      "path": "screens/settings",
+      "screen_type": "route",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "Language selection with SaveBar, read-only profile info (store name, URL, email, phone, country, currency), and subscription plan display. Sync Profile button refreshes merchant data from Shopify.",
+        "jtbd": "Let merchants change the app language and view their store profile and subscription details.",
+        "business_value": "Supports 16 languages for international merchants. Profile display builds trust by showing synced Shopify data."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Settings/Settings.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-25",
+      "children": []
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "route": "/support",
+      "tier": "Standard",
+      "path": "screens/support",
+      "screen_type": "route",
+      "parent_screen_id": null,
+      "purpose": {
+        "what": "Multi-channel support hub with WhatsApp, live chat (Crisp), meeting scheduling (Cal.com), help center link, and email copy-to-clipboard.",
+        "jtbd": "Give merchants easy access to support through their preferred communication channel.",
+        "business_value": "Reduces churn by making help accessible. Multiple channels accommodate different merchant preferences and time zones."
+      },
+      "controls": [],
+      "actions": [],
+      "states": [],
+      "access": {
+        "roles": [
+          "merchant"
+        ],
+        "plans": [
+          "Free",
+          "Growth",
+          "Pro",
+          "Plus",
+          "Ultimate"
+        ]
+      },
+      "i18n_keys": [],
+      "integrations": [],
+      "code_files": [
+        "client/Pages/Support/Support.jsx"
+      ],
+      "related_screens": [],
+      "navigation": {
+        "linked_screens": [],
+        "linked_from": [],
+        "linked_from_authored": []
+      },
+      "generated_at": "2026-06-25",
+      "children": []
+    }
+  ]
+}

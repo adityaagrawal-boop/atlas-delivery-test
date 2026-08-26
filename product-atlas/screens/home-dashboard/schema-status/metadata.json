@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "schema-status",
+    "name": "Schema Status",
+    "route": "/",
+    "parent_screen_id": "home-dashboard",
+    "screen_type": "section",
+    "code_files": ["client/Pages/Homepage/components/InstantSchemaSetup.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Free", "Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Three-section card listing all schema types with Live/Off status badges and one-click Set up/Config/Create actions. Opens inline SchemaBase modals for config schemas.",
+    "jtbd": "See which schemas are active and quickly enable or configure any schema type from one place.",
+    "business_value": "Central activation hub. Reduces friction to enable schemas by putting all types in one list with instant action buttons."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

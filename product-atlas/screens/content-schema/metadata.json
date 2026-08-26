@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "content-schema",
+    "name": "FAQs & Content Schema",
+    "route": "/content-schema",
+    "parent_screen_id": null,
+    "screen_type": "route-hub",
+    "code_files": [
+      "client/Pages/Schema/SchemaSetUp.jsx"
+    ]
+  },
+  "access": {
+    "roles": [
+      "merchant"
+    ],
+    "plans": [
+      "Free",
+      "Growth",
+      "Pro",
+      "Plus",
+      "Ultimate"
+    ],
+    "conditions": []
+  },
+  "purpose": {
+    "what": "Navigation hub for snippet-based schema types: FAQ, Video, Recipe. Select a type and navigate to its dedicated editor.",
+    "jtbd": "Choose which content schema type to create and navigate to its editor.",
+    "business_value": "Entry point for the most visually compelling Google rich results. FAQ dropdowns, video thumbnails, and recipe cards drive higher CTR."
+  },
+  "controls": [],
+  "actions": [
+    {
+      "id": "select-snippet-card",
+      "label": "Click snippet card",
+      "type": "click",
+      "opens": {
+        "type": "panel",
+        "target_screen_id": null
+      },
+      "business_value": "Preview snippet type in Google results format",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleRowClick"
+    },
+    {
+      "id": "create-faq",
+      "label": "Create (FAQ)",
+      "type": "button",
+      "opens": {
+        "type": "route",
+        "target_screen_id": "content-schema-faq"
+      },
+      "business_value": "Start creating FAQ content entries",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleSchemaAction"
+    },
+    {
+      "id": "create-video",
+      "label": "Create (Video)",
+      "type": "button",
+      "opens": {
+        "type": "route",
+        "target_screen_id": "content-schema-video"
+      },
+      "business_value": "Start creating Video content entries",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleSchemaAction"
+    },
+    {
+      "id": "create-recipe",
+      "label": "Create (Recipe)",
+      "type": "button",
+      "opens": {
+        "type": "route",
+        "target_screen_id": "content-schema-recipe"
+      },
+      "business_value": "Start creating Recipe content entries",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleSchemaAction"
+    }
+  ],
+  "states": {
+    "empty": null,
+    "loading": {
+      "ui": "Skeleton text while profile data loads"
+    },
+    "errors": []
+  },
+  "integrations": [],
+  "data": {
+    "reads": [
+      {
+        "source": "profileData.featureData",
+        "fields": [
+          "faqSchema",
+          "videoSchema",
+          "recipeSchema"
+        ]
+      }
+    ],
+    "writes": []
+  },
+  "navigation": {
+    "linked_screens": [
+      {
+        "screen_id": "content-schema-faq",
+        "label": "FAQ Snippet Editor",
+        "via": "Create button"
+      },
+      {
+        "screen_id": "content-schema-video",
+        "label": "Video Snippet Editor",
+        "via": "Create button"
+      },
+      {
+        "screen_id": "content-schema-recipe",
+        "label": "Recipe Snippet Editor",
+        "via": "Create button"
+      },
+      {
+        "screen_id": "pricing",
+        "label": "Pricing",
+        "via": "Plan gate on Free plan"
+      }
+    ],
+    "linked_from": [
+      "home",
+      "navigation-menu",
+      "schema-markup"
+    ]
+  },
+  "related_screens": [
+    {
+      "screen_id": "schema-markup",
+      "relationship": "Both pages show snippet schema cards as entry points"
+    },
+    {
+      "screen_id": "pricing",
+      "relationship": "Free plan merchants are directed here to unlock snippets"
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

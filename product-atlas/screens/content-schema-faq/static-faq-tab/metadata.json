@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "static-faq-tab",
+    "name": "Homepage & Reusable FAQs",
+    "route": "/content-schema/productFAQ",
+    "parent_screen_id": "content-schema-faq",
+    "screen_type": "tab",
+    "code_files": ["client/Pages/Schema/Snippet/StaticFaqSetTab.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Pro", "Plus", "Ultimate"],
+    "conditions": ["staticFaqSet feature flag required. Limits: Pro=3, Plus=10, Ultimate=unlimited"]
+  },
+  "purpose": {
+    "what": "Manage reusable FAQ sets with display rules for homepage, products, collections, pages, and articles.",
+    "jtbd": "Write FAQ content once and display it across multiple store pages automatically.",
+    "business_value": "Eliminates duplicate FAQ maintenance. Store-wide FAQ content managed in one place."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

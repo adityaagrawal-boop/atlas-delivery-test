@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "downgrade-offer-modal",
+    "name": "Downgrade Offer Popup",
+    "route": "/pricing",
+    "parent_screen_id": "pricing",
+    "screen_type": "modal",
+    "code_files": ["client/Pages/Pricing/DownGradePlanPopup.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Retention popup shown when a merchant tries to switch to a lower-tier plan, offering a 50% lifetime discount on their current plan as an alternative.",
+    "jtbd": "Intercept downgrade attempts with a better-value counter-offer on the current plan.",
+    "business_value": "Prevents revenue loss from downgrades by offering a discount that still exceeds the lower plan's revenue."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

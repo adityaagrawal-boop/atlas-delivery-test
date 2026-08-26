@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "settings",
+    "name": "Settings",
+    "route": "/settings",
+    "parent_screen_id": null,
+    "screen_type": "route",
+    "code_files": [
+      "client/Pages/Settings/Settings.jsx"
+    ]
+  },
+  "access": {
+    "roles": [
+      "merchant"
+    ],
+    "plans": [
+      "Free",
+      "Growth",
+      "Pro",
+      "Plus",
+      "Ultimate"
+    ]
+  },
+  "purpose": {
+    "what": "Language selection with SaveBar, read-only profile info (store name, URL, email, phone, country, currency), and subscription plan display. Sync Profile button refreshes merchant data from Shopify.",
+    "jtbd": "Let merchants change the app language and view their store profile and subscription details.",
+    "business_value": "Supports 16 languages for international merchants. Profile display builds trust by showing synced Shopify data."
+  },
+  "meta": {
+    "generated_at": "2026-06-25",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "home-dashboard",
+    "name": "Dashboard",
+    "route": "/",
+    "parent_screen_id": null,
+    "screen_type": "route-hub",
+    "code_files": ["client/Pages/Homepage/Homepage.jsx", "client/Pages/Homepage/SchemaDashboard.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Free", "Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Landing page after login. Shows AI-readiness score, SERP preview, schema status across all types, theme extension status, and quick-start CTA.",
+    "jtbd": "Understand my store's schema health at a glance and know what to do next.",
+    "business_value": "First screen merchants see. Drives activation by showing progress and next steps. AI-readiness score creates a completion drive."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "content-schema-faq",
+    "name": "FAQ Snippet Editor",
+    "route": "/content-schema/productFAQ",
+    "parent_screen_id": "content-schema",
+    "screen_type": "route-hub",
+    "code_files": [
+      "client/Pages/Schema/Snippet/ProductFAQSnippet.jsx",
+      "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+    ]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"],
+    "conditions": ["Growth plan required to save FAQs"]
+  },
+  "purpose": {
+    "what": "Full-featured editor for FAQ structured data. Create Q&A pairs, attach to resources, manage reusable sets, CSV import/export, AI generation, and storefront display setup.",
+    "jtbd": "Add FAQ rich results to products and pages so they show expandable Q&A in Google Search.",
+    "business_value": "FAQ rich results are the most visible content schema type. AI generation and CSV import enable scale. Reusable sets reduce maintenance. Storefront display doubles the content's value."
+  },
+  "controls": [
+    {
+      "id": "resource-tabs",
+      "label": "Resource type tabs",
+      "type": "tabs",
+      "default": "Homepage & reusable FAQs (index 0)",
+      "options": [
+        { "value": "staticFaq", "label": "Homepage & reusable FAQs", "effect": "Shows reusable FAQ sets table" },
+        { "value": "product", "label": "Products", "effect": "Shows FAQ entries attached to products" },
+        { "value": "collection", "label": "Collections", "effect": "Shows FAQ entries attached to collections" },
+        { "value": "article", "label": "Articles", "effect": "Shows FAQ entries attached to articles" },
+        { "value": "page", "label": "Pages", "effect": "Shows FAQ entries attached to pages" },
+        { "value": "storefrontSetup", "label": "Show FAQs on store", "effect": "Shows theme setup guide" },
+        { "value": "bulkOperations", "label": "Bulk operation", "effect": "Shows CSV import history" }
+      ],
+      "code_ref": "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+    }
+  ],
+  "actions": [
+    {
+      "id": "create-faq",
+      "label": "Create FAQ schema",
+      "type": "button",
+      "opens": { "type": "modal", "target_screen_id": "faq-form-modal" },
+      "business_value": "Create new FAQ content entry"
+    },
+    {
+      "id": "import-csv",
+      "label": "Import CSV",
+      "type": "button",
+      "opens": { "type": "modal", "target_screen_id": "csv-import-modal" },
+      "business_value": "Bulk create FAQs from CSV file"
+    }
+  ],
+  "states": {
+    "empty": { "ui": "Empty table message per resource tab" },
+    "loading": { "ui": "Table skeleton while fetching FAQ entries" },
+    "errors": [{ "scenario": "Data fetch failure", "ui_shown": "Toast error message" }]
+  },
+  "integrations": [
+    {
+      "service": "Internal API",
+      "endpoint": "POST /list/faq-snippet/{resourceType}",
+      "purpose": "Fetch FAQ entries per resource type",
+      "auth": "session_token"
+    },
+    {
+      "service": "Internal API",
+      "endpoint": "POST /faq-snippet",
+      "purpose": "Create or update FAQ entry",
+      "auth": "session_token"
+    },
+    {
+      "service": "Internal API",
+      "endpoint": "POST /delete/faq-snippet",
+      "purpose": "Delete FAQ entry",
+      "auth": "session_token"
+    },
+    {
+      "service": "Internal API",
+      "endpoint": "POST /generate-faq-ai",
+      "purpose": "AI-generate FAQ questions and answers",
+      "auth": "session_token"
+    },
+    {
+      "service": "Internal API",
+      "endpoint": "POST /exportFaqCsv",
+      "purpose": "Export selected FAQs to CSV",
+      "auth": "session_token"
+    },
+    {
+      "service": "Internal API",
+      "endpoint": "POST /importFaqCsvBulk",
+      "purpose": "Bulk import FAQs from CSV file",
+      "auth": "session_token"
+    }
+  ],
+  "data": {
+    "reads": [
+      { "source": "MongoDB productFaq collection", "fields": ["title", "FAQs", "product", "metaFieldType"] },
+      { "source": "MongoDB staticFaqSet collection", "fields": ["title", "faqs", "displayRules", "priority"] },
+      {
+        "source": "profileData.featureData",
+        "fields": ["faqSchema", "staticFaqSet", "staticFaqSetLimit", "faqBulkImport", "faqSchemaSection"]
+      }
+    ],
+    "writes": [
+      {
+        "target": "MongoDB productFaq collection",
+        "fields": ["title", "FAQs", "product", "metaFieldId", "metaFieldType"]
+      },
+      { "target": "Shopify metafield", "fields": ["FAQ JSON-LD data per resource"] }
+    ]
+  },
+  "navigation": {
+    "linked_screens": [
+      { "screen_id": "faq-snippet-table", "label": "FAQ Snippet Table", "via": "resource tabs" },
+      { "screen_id": "faq-form-modal", "label": "FAQ Form Popup", "via": "Create button or Edit row action" },
+      { "screen_id": "csv-import-modal", "label": "CSV Import Popup", "via": "Import CSV button" },
+      { "screen_id": "static-faq-tab", "label": "Static FAQ Tab", "via": "Homepage & reusable FAQs tab" },
+      { "screen_id": "storefront-setup-tab", "label": "Storefront Setup", "via": "Show FAQs on store tab" },
+      { "screen_id": "bulk-operations-tab", "label": "Bulk Operations", "via": "Bulk operation tab" },
+      { "screen_id": "pricing", "label": "Pricing", "via": "upgrade prompts" }
+    ],
+    "linked_from": ["content-schema", "schema-markup"]
+  },
+  "related_screens": [
+    { "screen_id": "content-schema", "relationship": "Hub page links here via Create button" },
+    { "screen_id": "content-schema-video", "relationship": "Sibling snippet editor for Video" },
+    { "screen_id": "content-schema-recipe", "relationship": "Sibling snippet editor for Recipe" },
+    { "screen_id": "pricing", "relationship": "Upgrade path for plan-gated features" }
+  ],
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": [
+      "Exact AI token cost per FAQ generation",
+      "Can CSV export include all resource types or only current tab?"
+    ]
+  }
+}

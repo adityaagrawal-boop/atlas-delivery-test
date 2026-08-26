@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "default-settings-tab",
+    "name": "Default Settings Tab",
+    "route": "/market-schema",
+    "parent_screen_id": "market-schema",
+    "screen_type": "tab",
+    "code_files": [
+      "client/Pages/Schema/MarketSchema/DefaultSettingsTab.jsx",
+      "client/Pages/Schema/MarketSchema/SchemaToggleCard.jsx",
+      "client/Pages/Schema/MarketSchema/SchemaSectionCard.jsx"
+    ]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Free", "Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Read-only view of default shipping and return policy data (from ProductMerchant schema) with inline SchemaBase config modal. Schema toggle card for Product/Review status. Fallback policies for countries without per-country overrides.",
+    "jtbd": "View and configure the baseline shipping and return policies that apply to all countries without specific overrides.",
+    "business_value": "Reduces per-country configuration effort. Merchants set sensible defaults once, then only override where needed."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

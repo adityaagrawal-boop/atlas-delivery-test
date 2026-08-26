@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "comparison-table",
+    "name": "Feature Comparison Table",
+    "route": "/pricing",
+    "parent_screen_id": "pricing",
+    "screen_type": "tab",
+    "code_files": [
+      "client/Pages/Pricing/TabularPricing.jsx",
+      "client/Pages/Pricing/SinglePlanHeading.jsx"
+    ]
+  },
+  "access": {
+    "roles": [
+      "merchant"
+    ],
+    "plans": [
+      "Free",
+      "Growth",
+      "Pro",
+      "Plus",
+      "Ultimate"
+    ]
+  },
+  "purpose": {
+    "what": "Full feature-by-feature comparison table across all plans with collapsible categories and per-plan promo code input.",
+    "jtbd": "See exactly which features are included in each plan before deciding.",
+    "business_value": "Reduces upgrade hesitation by making feature differences explicit. Promo code input drives discount-driven conversions."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

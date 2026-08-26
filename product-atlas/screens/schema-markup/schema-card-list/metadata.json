@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "schema-card-list",
+    "name": "Schema Card List",
+    "route": "/schema-markup",
+    "parent_screen_id": "schema-markup",
+    "screen_type": "right-panel",
+    "code_files": [
+      "client/Pages/Schema/SchemaSetUp.jsx"
+    ]
+  },
+  "access": {
+    "roles": [
+      "merchant"
+    ],
+    "plans": [
+      "Free",
+      "Growth",
+      "Pro",
+      "Plus",
+      "Ultimate"
+    ],
+    "conditions": []
+  },
+  "purpose": {
+    "what": "Scrollable list of all schema type cards with status badges and action buttons.",
+    "jtbd": "See which schema types are active and access their configuration or content editor.",
+    "business_value": "At-a-glance structured data dashboard. Free schemas first for immediate value, paid schemas below for upgrade motivation."
+  },
+  "controls": [],
+  "actions": [
+    {
+      "id": "select-card",
+      "label": "Click schema card",
+      "type": "click",
+      "opens": {
+        "type": "panel",
+        "target_screen_id": "schema-preview-panel"
+      },
+      "business_value": "Preview schema output in Google format",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleRowClick"
+    },
+    {
+      "id": "setup-config",
+      "label": "Set up / Config",
+      "type": "button",
+      "opens": {
+        "type": "modal",
+        "target_screen_id": "schema-config-modal"
+      },
+      "business_value": "Enable or configure a schema type",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleSchemaAction"
+    },
+    {
+      "id": "create-snippet",
+      "label": "Create",
+      "type": "button",
+      "opens": {
+        "type": "route",
+        "target_screen_id": "content-schema"
+      },
+      "business_value": "Navigate to snippet editor for FAQ/Video/Recipe",
+      "code_ref": "client/Pages/Schema/SchemaSetUp.jsx:handleSchemaAction"
+    }
+  ],
+  "states": {
+    "empty": null,
+    "loading": {
+      "ui": "Skeleton text in card placeholders"
+    },
+    "errors": [
+      {
+        "scenario": "Profile data fails to load",
+        "ui_shown": "Cards without status badges, buttons may not respond"
+      }
+    ]
+  },
+  "integrations": [],
+  "data": {
+    "reads": [
+      {
+        "source": "profileData.privateMetafield",
+        "fields": [
+          "schema on/off states"
+        ]
+      },
+      {
+        "source": "profileData.featureData",
+        "fields": [
+          "plan-based feature flags for gating"
+        ]
+      }
+    ],
+    "writes": []
+  },
+  "navigation": {
+    "linked_screens": [
+      {
+        "screen_id": "schema-config-modal",
+        "label": "Schema Config Popup",
+        "via": "Set up / Config button"
+      },
+      {
+        "screen_id": "schema-preview-panel",
+        "label": "Schema Preview Panel",
+        "via": "Card selection"
+      },
+      {
+        "screen_id": "content-schema-faq",
+        "label": "FAQ Snippet Editor",
+        "via": "Create button"
+      },
+      {
+        "screen_id": "content-schema-video",
+        "label": "Video Snippet Editor",
+        "via": "Create button"
+      },
+      {
+        "screen_id": "content-schema-recipe",
+        "label": "Recipe Snippet Editor",
+        "via": "Create button"
+      },
+      {
+        "screen_id": "pricing",
+        "label": "Pricing",
+        "via": "PremiumButton on locked schemas"
+      }
+    ],
+    "linked_from": [
+      "schema-markup"
+    ]
+  },
+  "related_screens": [
+    {
+      "screen_id": "schema-config-modal",
+      "relationship": "Non-snippet card buttons open this popup"
+    },
+    {
+      "screen_id": "schema-preview-panel",
+      "relationship": "Card selection drives preview content"
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

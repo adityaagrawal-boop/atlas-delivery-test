@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "content-schema-recipe",
+    "name": "Recipe Snippet Editor",
+    "route": "/content-schema/recipe",
+    "parent_screen_id": "content-schema",
+    "screen_type": "route-hub",
+    "code_files": [
+      "client/Pages/Schema/Snippet/RecipeRichSnippet.jsx",
+      "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+    ]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Create and manage Recipe structured data snippets attached to products, collections, and articles. Three resource tabs, create/edit modal with image picker, nested time fields, dynamic ingredient/instruction arrays, rating, and embedded video. Delete confirmation.",
+    "jtbd": "Add recipe rich snippet schema to store pages so recipes appear with ingredients, cook time, ratings, and images in Google Search.",
+    "business_value": "Recipe rich results show cards with ingredients, cooking time, and ratings directly in search results. High-impact for food, beauty, and DIY stores."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "learn-guides",
+    "name": "Learn & Guides",
+    "route": "/learn-guides",
+    "parent_screen_id": null,
+    "screen_type": "route",
+    "code_files": [
+      "client/Pages/Schema/LearnGuides.jsx"
+    ]
+  },
+  "access": {
+    "roles": [
+      "merchant"
+    ],
+    "plans": [
+      "Free",
+      "Growth",
+      "Pro",
+      "Plus",
+      "Ultimate"
+    ]
+  },
+  "purpose": {
+    "what": "Static educational hub with 4 sections of help center articles about AI SEO, schema markup, and best practices. All links open external articles.",
+    "jtbd": "Help merchants understand AI SEO concepts and learn how to get the most from schema markup.",
+    "business_value": "Educates merchants on schema value, reducing support load and increasing feature adoption through self-service learning."
+  },
+  "meta": {
+    "generated_at": "2026-06-25",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

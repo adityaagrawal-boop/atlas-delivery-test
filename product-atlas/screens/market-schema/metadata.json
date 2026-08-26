@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "market-schema",
+    "name": "Market Schema",
+    "route": "/market-schema",
+    "parent_screen_id": null,
+    "screen_type": "route-hub",
+    "code_files": [
+      "client/Pages/Schema/MarketSchema/MarketSchemaPage.jsx",
+      "client/Pages/Schema/MarketSchema/MarketsTab.jsx",
+      "client/Pages/Schema/MarketSchema/DefaultSettingsTab.jsx",
+      "client/Pages/Schema/MarketSchema/MarketCard.jsx",
+      "client/Pages/Schema/MarketSchema/AddMarketModal.jsx",
+      "client/Pages/Schema/MarketSchema/SyncShippingModal.jsx",
+      "client/Pages/Schema/MarketSchema/SchemaTable.jsx",
+      "client/Pages/Schema/MarketSchema/SchemaSectionCard.jsx",
+      "client/Pages/Schema/MarketSchema/SchemaToggleCard.jsx"
+    ]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Configure country-specific shipping and return policy structured data for Shopify Markets. Two tabs: Markets (per-market cards with per-country shipping/return tables) and Default Settings (fallback policies). Add Market and Sync Shipping modals. Per-country edit modals for shipping rates and return policies.",
+    "jtbd": "Set up market-specific shipping and return schema so Google shows accurate delivery and return information per country in search results.",
+    "business_value": "Market-based schema lets merchants show country-specific shipping costs, delivery times, and return policies in Google Search — a competitive advantage for international stores."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

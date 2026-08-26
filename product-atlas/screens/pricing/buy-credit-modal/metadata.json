@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "buy-credit-modal",
+    "name": "Buy Credit Popup",
+    "route": "/pricing",
+    "parent_screen_id": "pricing",
+    "screen_type": "modal",
+    "code_files": ["client/Pages/Pricing/BuyMoreCredit.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "One-time AI token purchase popup with token amount input, calculated price, and Shopify one-time charge flow.",
+    "jtbd": "Buy additional AI tokens when I've used my monthly allocation.",
+    "business_value": "Incremental revenue from power users who consume AI tokens faster than their plan replenishes."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "faq-form-modal",
+    "name": "FAQ Form Popup",
+    "route": "/content-schema/productFAQ",
+    "parent_screen_id": "content-schema-faq",
+    "screen_type": "modal",
+    "code_files": [
+      "client/Pages/Schema/Snippet/CommonSnippet.jsx",
+      "client/Assets/Mocks/Schema/AdvancedSchema/ProductFAQSchema.mock.jsx"
+    ]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"],
+    "conditions": ["Growth plan required to save"]
+  },
+  "purpose": {
+    "what": "Create or edit FAQ question-answer pairs for a product, collection, article, or page. Includes AI generation.",
+    "jtbd": "Add FAQ content that generates rich results in Google Search.",
+    "business_value": "Primary content creation surface. AI generation enables scale without manual writing effort."
+  },
+  "controls": [
+    {
+      "id": "resource-picker",
+      "label": "Product/Collection/Article/Page",
+      "type": "search-autocomplete",
+      "default": ""
+    },
+    { "id": "faq-title", "label": "Title", "type": "text-input", "default": "" },
+    {
+      "id": "faq-pairs",
+      "label": "FAQ question-answer pairs",
+      "type": "dynamic-array",
+      "default": "[{name: '', text: ''}]"
+    }
+  ],
+  "actions": [
+    {
+      "id": "generate-ai",
+      "label": "Generate (AI)",
+      "type": "button",
+      "opens": null,
+      "business_value": "Auto-generate FAQ content from product data"
+    },
+    {
+      "id": "save",
+      "label": "Save",
+      "type": "button",
+      "opens": null,
+      "business_value": "Publish FAQ structured data"
+    },
+    { "id": "cancel", "label": "Cancel", "type": "button", "opens": null }
+  ],
+  "integrations": [
+    {
+      "service": "Internal API",
+      "endpoint": "POST /faq-snippet",
+      "purpose": "Save FAQ entry",
+      "auth": "session_token"
+    },
+    {
+      "service": "Internal API",
+      "endpoint": "POST /generate-faq-ai",
+      "purpose": "AI FAQ generation",
+      "auth": "session_token"
+    },
+    {
+      "service": "Shopify Metafield API",
+      "endpoint": "metafield write",
+      "purpose": "Store FAQ JSON-LD on resource",
+      "auth": "session_token"
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": ["Exact AI token cost per FAQ generation"]
+  }
+}

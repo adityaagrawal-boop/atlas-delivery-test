@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "onboarding",
+    "name": "Onboarding",
+    "route": null,
+    "parent_screen_id": null,
+    "screen_type": "modal",
+    "code_files": [
+      "client/Pages/Homepage/InitialOnboarding.jsx"
+    ]
+  },
+  "access": {
+    "roles": [
+      "merchant"
+    ],
+    "plans": [
+      "Free",
+      "Growth",
+      "Pro",
+      "Plus",
+      "Ultimate"
+    ]
+  },
+  "purpose": {
+    "what": "First-run modal that shows on app install. Single step: book a free schema audit demo via Cal.com embed. On finish, auto-enables Product and Breadcrumb schemas.",
+    "jtbd": "Get new merchants started with a guided onboarding that books a support demo and activates core schemas automatically.",
+    "business_value": "Reduces time-to-value by auto-enabling key schemas on first run and connecting merchants with support early to reduce churn."
+  },
+  "meta": {
+    "generated_at": "2026-06-25",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

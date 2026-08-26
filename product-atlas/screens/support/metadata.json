@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "support",
+    "name": "Support",
+    "route": "/support",
+    "parent_screen_id": null,
+    "screen_type": "route",
+    "code_files": [
+      "client/Pages/Support/Support.jsx"
+    ]
+  },
+  "access": {
+    "roles": [
+      "merchant"
+    ],
+    "plans": [
+      "Free",
+      "Growth",
+      "Pro",
+      "Plus",
+      "Ultimate"
+    ]
+  },
+  "purpose": {
+    "what": "Multi-channel support hub with WhatsApp, live chat (Crisp), meeting scheduling (Cal.com), help center link, and email copy-to-clipboard.",
+    "jtbd": "Give merchants easy access to support through their preferred communication channel.",
+    "business_value": "Reduces churn by making help accessible. Multiple channels accommodate different merchant preferences and time zones."
+  },
+  "meta": {
+    "generated_at": "2026-06-25",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "storefront-setup-tab",
+    "name": "Show FAQs on Store",
+    "route": "/content-schema/productFAQ",
+    "parent_screen_id": "content-schema-faq",
+    "screen_type": "tab",
+    "code_files": ["client/Pages/Schema/Snippet/FaqStorefrontSetupTab.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Pro", "Plus", "Ultimate"],
+    "conditions": ["faqSchemaSection feature flag required for FAQ theme blocks"]
+  },
+  "purpose": {
+    "what": "Step-by-step guide for adding visible FAQ sections to the Shopify theme on each page type.",
+    "jtbd": "Make FAQ content visible to store visitors (not just in Google structured data).",
+    "business_value": "Doubles FAQ content value: Google rich results AND on-site customer experience. Reduces support tickets."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

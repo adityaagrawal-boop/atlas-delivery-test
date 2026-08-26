@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "csv-import-modal",
+    "name": "CSV Import Popup",
+    "route": "/content-schema/productFAQ",
+    "parent_screen_id": "content-schema-faq",
+    "screen_type": "modal",
+    "code_files": ["client/Pages/Schema/Snippet/FaqCsvImportModal.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Pro", "Plus", "Ultimate"],
+    "conditions": ["faqBulkImport feature flag required"]
+  },
+  "purpose": {
+    "what": "Bulk import FAQ entries from a CSV file with validation and sample template download.",
+    "jtbd": "Create FAQ entries for many resources at once instead of one by one.",
+    "business_value": "Scale FAQ creation across entire catalog. Essential for stores with 100+ products."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

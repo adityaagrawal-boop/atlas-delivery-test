@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "feedback-review",
+    "name": "Feedback & Review",
+    "route": [
+      "/feedback",
+      "/review"
+    ],
+    "parent_screen_id": null,
+    "screen_type": "route",
+    "code_files": [
+      "client/Pages/Feedback/Feedback.jsx",
+      "client/Pages/Review/Review.jsx"
+    ]
+  },
+  "access": {
+    "roles": [
+      "merchant"
+    ],
+    "plans": [
+      "Free",
+      "Growth",
+      "Pro",
+      "Plus",
+      "Ultimate"
+    ]
+  },
+  "purpose": {
+    "what": "Two standalone pages: /feedback embeds a Frill widget for feature requests and roadmap voting; /review provides a star rating and text feedback form.",
+    "jtbd": "Collect product feedback and app store reviews from merchants to improve the product and build social proof.",
+    "business_value": "Feedback drives product roadmap decisions. Reviews improve app store ranking and conversion. Both reduce churn by giving merchants a voice."
+  },
+  "meta": {
+    "generated_at": "2026-06-25",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

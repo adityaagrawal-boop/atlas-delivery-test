@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "content-schema-video",
+    "name": "Video Snippet Editor",
+    "route": "/content-schema/video",
+    "parent_screen_id": "content-schema",
+    "screen_type": "route-hub",
+    "code_files": [
+      "client/Pages/Schema/Snippet/VideoRichSnippet.jsx",
+      "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+    ]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Create and manage Video structured data snippets attached to products, collections, articles, and pages. Four resource tabs, create/edit modal, theme block status banner, and delete confirmation.",
+    "jtbd": "Add video rich snippet schema to store pages so videos appear with thumbnails, duration, and descriptions in Google Search.",
+    "business_value": "Video rich results increase visibility in Google Search, Images, and Discover. Merchants attach video metadata to any resource type for structured data eligibility."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

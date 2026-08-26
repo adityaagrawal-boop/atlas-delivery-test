@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "app-uninstall-modal",
+    "name": "App Uninstall Popup",
+    "route": "/",
+    "parent_screen_id": "home-dashboard",
+    "screen_type": "modal",
+    "code_files": ["client/CommonComponents/AppStatus/AppUninstall.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Free", "Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Multi-step uninstall flow with schema loss SERP preview, uninstall reason form, support CTAs, and link to Shopify's app removal page.",
+    "jtbd": "Uninstall the app — but see what you'll lose first and get help if there's a fixable issue.",
+    "business_value": "Last line of defense against uninstalls. SERP preview and support CTAs give merchants a reason to stay or get help instead of leaving."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

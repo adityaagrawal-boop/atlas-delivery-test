@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "faq-snippet-table",
+    "name": "FAQ Snippet Table",
+    "route": "/content-schema/productFAQ",
+    "parent_screen_id": "content-schema-faq",
+    "screen_type": "tab",
+    "code_files": ["client/Pages/Schema/Snippet/CommonSnippet.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Data table listing FAQ entries per resource type with search, row actions, bulk selection, and CSV export.",
+    "jtbd": "View, find, edit, delete, and export FAQ entries across products, collections, articles, and pages.",
+    "business_value": "Central management view for all FAQ content. Search and bulk export enable efficient catalog-wide FAQ management."
+  },
+  "controls": [
+    {
+      "id": "search-filter",
+      "label": "Search",
+      "type": "text-input",
+      "default": "",
+      "on_effect": "Filters table rows by product title, product ID, or FAQ title",
+      "code_ref": "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+    },
+    {
+      "id": "row-checkboxes",
+      "label": "Select rows",
+      "type": "checkbox",
+      "default": false,
+      "on_effect": "Enables bulk action bar with Export CSV",
+      "code_ref": "client/Pages/Schema/Snippet/CommonSnippet.jsx"
+    }
+  ],
+  "actions": [
+    {
+      "id": "edit-row",
+      "label": "Edit",
+      "type": "button",
+      "opens": { "type": "modal", "target_screen_id": "faq-form-modal" }
+    },
+    {
+      "id": "delete-row",
+      "label": "Delete",
+      "type": "button",
+      "opens": { "type": "modal", "target_screen_id": null }
+    },
+    { "id": "export-csv", "label": "Export CSV", "type": "bulk-action", "opens": null }
+  ],
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

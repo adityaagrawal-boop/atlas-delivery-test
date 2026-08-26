@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "features-overview",
+    "name": "AI-Readiness Overview",
+    "route": "/",
+    "parent_screen_id": "home-dashboard",
+    "screen_type": "section",
+    "code_files": ["client/Pages/Homepage/components/FeaturesOverview.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Free", "Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Circular progress score showing schema activation percentage alongside a live SERP preview of the merchant's product.",
+    "jtbd": "See at a glance how optimized my store is and what my listings look like in Google.",
+    "business_value": "Creates a completion drive (merchants want 100%) and provides visual proof of schema value via live SERP preview."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

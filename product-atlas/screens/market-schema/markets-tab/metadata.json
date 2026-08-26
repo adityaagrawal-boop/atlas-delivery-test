@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "markets-tab",
+    "name": "Markets Tab",
+    "route": "/market-schema",
+    "parent_screen_id": "market-schema",
+    "screen_type": "tab",
+    "code_files": [
+      "client/Pages/Schema/MarketSchema/MarketsTab.jsx",
+      "client/Pages/Schema/MarketSchema/MarketCard.jsx",
+      "client/Pages/Schema/MarketSchema/SchemaSectionCard.jsx",
+      "client/Pages/Schema/MarketSchema/SchemaTable.jsx",
+      "client/Pages/Schema/MarketSchema/SchemaToggleCard.jsx"
+    ]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "List of added markets as collapsible cards, each with per-country Languages (read-only), Shipping Details (editable), and Return Policy Details (editable) tables. Schema toggle card for Product/Review status. Remove market confirmation. Feature-locked and empty states.",
+    "jtbd": "View and edit per-country shipping rates and return policies for each Shopify Market.",
+    "business_value": "Primary editing surface for market-specific structured data. Per-country granularity lets merchants show accurate delivery/return info per country in Google Search."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "screen": {
+    "id": "plan-cancel-modal",
+    "name": "Plan Cancel Popup",
+    "route": "/pricing",
+    "parent_screen_id": "pricing",
+    "screen_type": "modal",
+    "code_files": ["client/Pages/Pricing/PlanCancelModel.jsx"]
+  },
+  "access": {
+    "roles": ["merchant"],
+    "plans": ["Growth", "Pro", "Plus", "Ultimate"]
+  },
+  "purpose": {
+    "what": "Multi-step cancellation flow with schema loss warning, cancel reason form, optional trial extension, retention discount, and confirm-cancel with risk summary.",
+    "jtbd": "Cancel my subscription — but the app tries to retain me with offers and risk education.",
+    "business_value": "Primary churn defense. Retention discount (20-50%), trial extension, and schema loss visualization keep merchants subscribed."
+  },
+  "meta": {
+    "generated_at": "2026-06-24",
+    "generated_from_commit": "ac840606e",
+    "doc_version": "v1",
+    "open_questions": []
+  }
+}
